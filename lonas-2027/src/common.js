@@ -19,14 +19,3 @@ document.querySelectorAll('[data-contacto]').forEach(el => {
     </span>`;
   el.style.color = c;
 });
-
-// Pie compacto para flyers: solo teléfonos
-document.querySelectorAll('[data-foot]').forEach(el => {
-  const c = el.dataset.color || '#fff', bg = el.dataset.bg || '#000', ic = el.dataset.icon || c;
-  const pill = el.dataset.pill || '#FFD000', ptx = el.dataset.pilltext || '#0E0E0E';
-  el.classList.add('foot'); el.style.color = c;
-  el.innerHTML = `<div class="tels">
-      <span class="t pill" style="background:${pill};color:${ptx}">${ICON_WA(ptx, pill)}81-82-07-77-91</span>
-      <span class="t pill" style="background:${pill};color:${ptx}">${ICON_PHONE(ptx)}824-100-99-44</span></div>
-    <div class="fdir">${ICON_PIN(ic)}${DIR1}, ${DIR2}</div>`;
-});

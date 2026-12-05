@@ -55,13 +55,7 @@ img { display: block; }
 
 .sombra-llanta { filter: drop-shadow(0 30px 30px rgba(0,0,0,.55)); }
 
-/* flyers redes sociales 4:5 */
-.lona.F { width: 1080px; height: 1350px; }
+/* botones y tarjeta tipo vidrio */
 .glass { background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.35);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 36px; }
 .cta { font-family: Mont; font-weight: 900; text-transform: uppercase; border-radius: 999px; padding: 18px 40px; letter-spacing: 1px; }
-.foot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-.foot .tels { display: flex; gap: 18px; }
-.foot .t { display: flex; align-items: center; gap: 12px; font-family: ArchivoBlack; font-size: 38px; letter-spacing: 1px;
-  padding: 8px 26px 8px 18px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
-.foot .fdir { display: flex; align-items: center; gap: 10px; font-family: Mont; font-weight: 800; font-size: 23px; text-transform: uppercase; letter-spacing: 0; }
