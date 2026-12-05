@@ -50,3 +50,11 @@ img { display: block; }
   padding: 12px 26px; border-radius: 999px; white-space: nowrap; }
 
 .sombra-llanta { filter: drop-shadow(0 30px 30px rgba(0,0,0,.55)); }
+
+/* flyers redes sociales 4:5 */
+.lona.F { width: 1080px; height: 1350px; }
+.glass { background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 36px; }
+.cta { font-family: Mont; font-weight: 900; text-transform: uppercase; border-radius: 999px; padding: 18px 40px; letter-spacing: 1px; }
+.foot { display: flex; align-items: center; justify-content: center; gap: 34px; font-family: ArchivoBlack; font-size: 34px; letter-spacing: 1px; }
+.foot .t { display: flex; align-items: center; gap: 12px; }

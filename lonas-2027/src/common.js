@@ -13,3 +13,10 @@ document.querySelectorAll('[data-contacto]').forEach(el => {
     <span class="tel">${ICON_PHONE(ic)}824-100-99-44</span>`;
   el.style.color = c;
 });
+
+// Pie compacto para flyers: solo teléfonos
+document.querySelectorAll('[data-foot]').forEach(el => {
+  const c = el.dataset.color || '#fff', bg = el.dataset.bg || '#000', ic = el.dataset.icon || c;
+  el.classList.add('foot'); el.style.color = c;
+  el.innerHTML = `<span class="t">${ICON_WA(ic, bg)}81-82-07-77-91</span><span class="t">${ICON_PHONE(ic)}824-100-99-44</span>`;
+});
