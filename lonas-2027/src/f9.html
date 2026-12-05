@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .f9 { background: #000; }
+  .f9 .photo { left: 0; top: 0; width: 1080px; height: 1350px; }
+  .f9 .shade { inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75) 85%); }
+  .f9 .logo { left: 50%; top: 36px; width: 290px; transform: translateX(-50%); }
+  .f9 .h { left: 0; right: 0; top: 215px; text-align: center; }
+  .f9 .h .l1 { font-family: Mont; font-weight: 900; font-size: 52px; color: #fff; letter-spacing: 8px; text-transform: uppercase;
+    text-shadow: 0 4px 20px rgba(0,0,0,.8); }
+  .f9 .h .l2 { font-size: 200px; color: #fff; margin-top: 6px;
+    text-shadow: 0 0 8px #ff2a2a, 0 0 30px #ff0000, 0 0 70px rgba(255,0,0,.7); }
+  .f9 .tag { left: 50%; top: 1000px; transform: translateX(-50%) skewX(-8deg); background: var(--amarillo); color: var(--negro);
+    font-family: Anton; font-size: 64px; padding: 10px 30px 6px; text-transform: uppercase; white-space: nowrap; }
+  .f9 .foot { left: 0; right: 0; bottom: 40px; }
+</style></head><body>
+<div class="lona F f9" id="lona">
+  <img class="abs photo" src="assets/red_neon.jpg">
+  <div class="abs shade"></div>
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h"><div class="l1">¡Dale estilo a tu</div><div class="anton l2">nave!</div></div>
+  <div class="abs tag">Llantas y accesorios</div>
+  <div class="abs" data-foot data-color="#fff" data-icon="#FFD000"></div>
+</div>
+<script src="common.js"></script></body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p15 { background: radial-gradient(ellipse at 70% 30%, #34343a 0%, #151517 45%, #060606 100%); }
+  .p15 .floor { left: 0; right: 0; top: 560px; height: 340px; background: linear-gradient(180deg, #121212, #050505); }
+  .p15 .beam { left: 1060px; top: -60px; width: 760px; height: 760px;
+    background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 85%); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
+  .p15 .lamp { left: 1280px; top: 40px; width: 320px; height: 14px; border-radius: 8px; background: #fff; transform: rotate(3deg);
+    box-shadow: 0 0 40px 10px rgba(255,255,255,.6); }
+  .p15 .glowfloor { left: 990px; top: 560px; width: 900px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,170,0,.35), transparent); }
+  .p15 .ped2 { left: 1200px; top: 640px; width: 480px; height: 66px;
+    background: linear-gradient(180deg, rgba(255,170,0,.85), rgba(255,120,0,.25)); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .p15 .ped { left: 1200px; top: 605px; width: 480px; height: 100px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 45%, #FFE680 0%, #FFD000 35%, #FF9E00 70%, rgba(255,140,0,0) 72%);
+    box-shadow: 0 0 80px 30px rgba(255,190,0,.45); }
+  .p15 .tire { left: 1255px; top: 110px; height: 470px; transform: rotate(-6deg);
+    filter: drop-shadow(0 0 40px rgba(255,200,0,.25)) drop-shadow(0 40px 25px rgba(0,0,0,.7)); }
+  .p15 .logo { left: 66px; top: 36px; width: 430px; }
+  .p15 .tag { left: 72px; top: 300px; padding: 14px 34px 8px; background: var(--amarillo); color: var(--negro);
+    font-family: Anton; font-size: 120px; line-height: .95; text-transform: uppercase; transform: skewX(-8deg); }
+  .p15 .h { left: 76px; top: 470px; font-family: Mont; font-weight: 900; font-size: 52px; color: #fff; text-transform: uppercase; line-height: 1.12; }
+  .p15 .h b { color: var(--amarillo); }
+  .p15 .serv { left: 76px; top: 660px; gap: 14px; }
+  .p15 .serv .chip { border: 3px solid var(--amarillo); color: var(--amarillo); font-size: 22px; padding: 6px 18px; }
+  .p15 .bar { left: 0; right: 0; bottom: 0; height: 132px; background: var(--amarillo); }
+  .p15 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--rojo); }
+</style></head><body>
+<div class="lona A p15" id="lona">
+  <div class="abs floor"></div>
+  <div class="abs beam"></div>
+  <div class="abs lamp"></div>
+  <div class="abs glowfloor"></div>
+  <div class="abs ped2"></div>
+  <div class="abs ped"></div>
+  <img class="abs tire" src="assets/tire_y.png">
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs tag">Servicio de llantas</div>
+  <div class="abs h">La seguridad de tu familia<br><b>empieza desde el piso</b></div>
+  <div class="abs serv servicios"><span class="chip">Llantas</span><span class="chip">Suspensión</span><span class="chip">Frenos</span><span class="chip">Amortiguadores</span></div>
+  <div class="abs bar" data-contacto data-color="#0E0E0E" data-pill="#0E0E0E" data-pilltext="#FFD000"></div>
+</div>
+<script src="common.js"></script></body></html>

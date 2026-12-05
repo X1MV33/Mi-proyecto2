@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p16 { background: var(--amarillo); }
+  .p16 .bg { inset: 0; }
+  .p16 .left { left: 0; top: 0; width: 900px; height: 630px; background: var(--negro); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
+  .p16 .logo { left: 56px; top: 26px; width: 330px; }
+  .p16 .h { left: 62px; top: 225px; }
+  .p16 .h .l1 { font-family: Mont; font-weight: 900; font-size: 40px; color: #fff; text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; }
+  .p16 .h .l2 { font-size: 122px; color: var(--amarillo); margin-top: 14px; }
+  .p16 .cards { left: 900px; right: 50px; top: 60px; display: flex; gap: 24px; }
+  .p16 .card { flex: 1; background: #fff; border-radius: 30px; padding: 34px 10px 30px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,.18); }
+  .p16 .card svg { width: 140px; height: 140px; }
+  .p16 .card .n { font-family: ArchivoBlack; font-size: 27px; text-transform: uppercase; margin-top: 12px; color: var(--negro); }
+  .p16 .card .d { font-family: Mont; font-weight: 600; font-size: 22px; margin-top: 8px; color: #444; line-height: 1.3; }
+  .p16 .cta { left: 1170px; top: 485px; background: var(--rojo); color: #fff; font-size: 34px; white-space: nowrap; box-shadow: 0 10px 0 var(--negro); }
+  .p16 .bar { left: 0; right: 0; bottom: 0; height: 120px; background: var(--negro); }
+  .p16 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; background: var(--rojo); }
+</style></head><body>
+<div class="lona B p16" id="lona">
+  <div class="abs bg tread-dark" style="opacity:.6"></div>
+  <div class="abs left tread"></div>
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h"><div class="l1">¿Tu camioneta rechina,<br>brinca o tarda en frenar?</div><div class="anton l2">¡La revisamos!</div></div>
+  <div class="abs cards">
+    <div class="card"><svg viewBox="0 0 100 100"><g fill="none" stroke="#0E0E0E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 18h40M30 82h40"/><path d="M34 18c0 6 32 6 32 12s-32 6-32 12 32 6 32 12-32 6-32 12 32 6 32 12"/></g></svg>
+      <div class="n">Suspensión</div><div class="d">Resortes, bujes<br>y rótulas</div></div>
+    <div class="card"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#0E0E0E" stroke-width="6"/><circle cx="50" cy="50" r="12" fill="#0E0E0E"/>
+      <g fill="#0E0E0E"><circle cx="50" cy="26" r="4"/><circle cx="74" cy="50" r="4"/><circle cx="50" cy="74" r="4"/><circle cx="26" cy="50" r="4"/></g>
+      <path d="M70 18a40 40 0 0 1 14 22l-16 4a24 24 0 0 0-6-10z" fill="#E30613"/></svg>
+      <div class="n">Frenos</div><div class="d">Balatas, discos<br>y tambores</div></div>
+    <div class="card"><svg viewBox="0 0 100 100"><g fill="none" stroke="#0E0E0E" stroke-width="6" stroke-linecap="round">
+      <circle cx="50" cy="12" r="6"/><circle cx="50" cy="88" r="6"/><rect x="38" y="40" width="24" height="36" rx="4" fill="#0E0E0E"/><path d="M50 18v22"/></g>
+      <rect x="42" y="46" width="16" height="8" fill="#FFD000"/></svg>
+      <div class="n">Amortiguadores</div><div class="d">Manejo firme<br>y seguro</div></div>
+  </div>
+  <div class="abs cta">¡Revisión sin compromiso!</div>
+  <div class="abs bar" data-contacto data-color="#fff" data-icon="#FFD000"></div>
+</div>
+<script src="common.js"></script></body></html>

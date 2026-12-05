@@ -2,8 +2,10 @@
 <html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
 <style>
   .p6 { background: #F7C903; }
-  .p6 .photo { left: 20px; top: -95px; height: 900px;
-    -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 62%, transparent 100%); }
+  .p6 .floor { left: 40px; top: 560px; width: 700px; height: 70px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(120,70,0,.55), transparent); }
+  .p6 .ty1 { left: 70px; top: 118px; height: 470px; transform: scaleX(-1); filter: drop-shadow(0 20px 20px rgba(90,50,0,.35)); }
+  .p6 .ty2 { left: 300px; top: 40px; height: 560px; filter: drop-shadow(0 25px 25px rgba(90,50,0,.45)); }
   .p6 .slash { left: 760px; top: 0; width: 26px; height: 650px; background: var(--negro); transform: skewX(-14deg); }
   .p6 .slash2 { left: 800px; top: 0; width: 12px; height: 650px; background: var(--rojo); transform: skewX(-14deg); }
   .p6 .logo { right: 60px; top: 26px; width: 370px; }
@@ -17,7 +19,9 @@
 </style></head>
 <body>
 <div class="lona B p6" id="lona">
-  <img class="abs photo" src="assets/tire_yellow.jpg">
+  <div class="abs floor"></div>
+  <img class="abs ty1" src="assets/tire_y.png">
+  <img class="abs ty2" src="assets/tire_y.png">
   <div class="abs slash"></div><div class="abs slash2"></div>
   <img class="abs logo" src="assets/logo.png">
   <div class="abs h">

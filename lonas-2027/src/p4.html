@@ -13,8 +13,10 @@
   .p4 .h .l1 { font-size: 160px; color: #fff; text-shadow: 8px 8px 0 rgba(0,0,0,.35); }
   .p4 .h .l2 { display: inline-block; margin-top: 16px; padding: 10px 28px 6px; background: var(--negro);
     color: var(--amarillo); font-size: 112px; transform: skewX(-8deg); }
-  .p4 .tires { right: 45px; top: 205px; width: 990px; }
-  .p4 .ground { right: 45px; top: 475px; width: 990px; height: 90px; border-radius: 50%;
+  .p4 .stack { right: 55px; top: 128px; height: 510px; filter: drop-shadow(-10px 25px 25px rgba(0,0,0,.4)); }
+  .p4 .ty1 { left: 1020px; top: 196px; height: 430px; transform: scaleX(-1); filter: drop-shadow(0 25px 25px rgba(0,0,0,.4)); }
+  .p4 .ty2 { left: 1270px; top: 150px; height: 480px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.5)); }
+  .p4 .ground { right: 45px; top: 560px; width: 990px; height: 90px; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
   .p4 .serv { right: 60px; top: 50px; }
   .p4 .serv .chip { background: var(--negro); color: #fff; font-size: 25px; padding: 10px 22px; }
@@ -35,7 +37,9 @@
     <span class="chip y">Llantas</span><span class="chip">Suspensión</span><span class="chip">Frenos</span><span class="chip">Amortiguadores</span>
   </div>
   <div class="abs ground"></div>
-  <img class="abs tires sombra-llanta" src="assets/tires5.png">
+  <img class="abs stack" src="assets/stack.png">
+  <img class="abs ty1" src="assets/tire_y.png">
+  <img class="abs ty2" src="assets/tire_y.png">
   <div class="abs bar" data-contacto data-color="#fff" data-icon="#FFD000"></div>
 </div>
 <script src="common.js"></script>

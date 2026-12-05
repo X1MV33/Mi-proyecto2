@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p13 { background: linear-gradient(135deg, #F31A22 0%, #C1000D 60%, #7a0008 100%); }
+  .p13 .bg { inset: 0; }
+  .p13 .burst { right: -100px; top: -100px; width: 1200px; height: 1000px;
+    background: radial-gradient(ellipse at 55% 55%, rgba(255,184,0,.7) 0%, rgba(255,120,0,.3) 35%, transparent 65%); }
+  .p13 .logo { left: 66px; top: 36px; width: 420px; }
+  .p13 .h { left: 72px; top: 285px; }
+  .p13 .h .l1 { font-size: 100px; color: #fff; }
+  .p13 .h .row { display: flex; align-items: flex-end; gap: 26px; }
+  .p13 .h .price { font-family: Anton; font-size: 250px; line-height: .9; color: #fff; text-shadow: 0 12px 0 rgba(0,0,0,.25); }
+  .p13 .h .price sup { font-size: 120px; vertical-align: top; color: var(--amarillo); }
+  .p13 .h .cu { margin-bottom: 26px; padding: 8px 24px 4px; background: var(--amarillo); color: var(--negro); font-size: 90px; transform: skewX(-8deg); box-shadow: 8px 8px 0 var(--negro); }
+  .p13 .note { left: 76px; top: 655px; color: #fff; font-family: Mont; font-weight: 700; font-size: 30px; }
+  .p13 .stack { right: 70px; top: 120px; height: 660px; filter: drop-shadow(-20px 30px 30px rgba(0,0,0,.5)); }
+  .p13 .ty { right: 420px; top: 270px; height: 510px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.55)); }
+  .p13 .seal { left: 900px; top: 70px; width: 210px; height: 210px; border-radius: 50%; background: var(--negro); color: #fff;
+    display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg);
+    font-family: ArchivoBlack; font-size: 28px; line-height: 1.1; text-transform: uppercase; border: 6px dashed var(--amarillo); }
+  .p13 .seal b { color: var(--amarillo); font-weight: normal; }
+  .p13 .bar { left: 0; right: 0; bottom: 0; height: 132px; background: var(--negro); }
+  .p13 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--amarillo); }
+</style></head><body>
+<div class="lona A p13" id="lona">
+  <div class="abs bg tread"></div>
+  <div class="abs burst"></div>
+  <img class="abs stack" src="assets/stack.png">
+  <img class="abs ty" src="assets/tire_y.png">
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h"><div class="anton l1">Llantas desde</div>
+    <div class="row"><div class="price"><sup>$</sup>0,000</div><div class="anton cu">c/u</div></div></div>
+  <div class="abs note">Precio según medida · Pregunta por paquetes de 2 y 4 llantas</div>
+  <div class="abs seal"><span>Aquí<br><b>tenemos</b><br>tu medida</span></div>
+  <div class="abs bar" data-contacto data-color="#fff" data-icon="#FFD000"></div>
+</div>
+<script src="common.js"></script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p9 { background: #000; }
+  .p9 .photo { right: -40px; top: -560px; width: 1100px; filter: brightness(1.35) contrast(1.05); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%); }
+  .p9 .logo { left: 66px; top: 36px; width: 430px; }
+  .p9 .h { left: 72px; top: 290px; }
+  .p9 .h .l1 { font-size: 170px; color: #fff; }
+  .p9 .h .l2 { font-size: 132px; color: var(--amarillo); margin-top: 8px; }
+  .p9 .txt { left: 76px; top: 590px; font-family: Mont; font-weight: 700; font-size: 34px; color: #ddd; }
+  .p9 .txt b { color: #fff; font-weight: 900; }
+  .p9 .cta { left: 76px; top: 655px; background: var(--rojo); color: #fff; font-size: 28px; padding: 12px 30px; }
+  .p9 .bar { left: 0; right: 0; bottom: 0; height: 132px; background: var(--amarillo); }
+  .p9 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--rojo); }
+</style></head><body>
+<div class="lona A p9" id="lona">
+  <img class="abs photo" src="assets/stack_dark.jpg">
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h"><div class="anton l1">Tu llanta</div><div class="anton l2">te está esperando</div></div>
+  <div class="abs txt">Gran surtido de medidas para <b>auto, camioneta y SUV</b></div>
+  <div class="abs cta">¡Pregunta por la tuya!</div>
+  <div class="abs bar" data-contacto data-color="#0E0E0E" data-pill="#0E0E0E" data-pilltext="#FFD000"></div>
+</div>
+<script src="common.js"></script></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p14 { background: linear-gradient(120deg, #9E000A 0%, #E30613 45%, #B0000C 100%); }
+  .p14 .bg { inset: 0; }
+  .p14 .side { left: -380px; top: -150px; width: 1100px; height: 1100px; border-radius: 50%;
+    background: repeating-radial-gradient(circle, rgba(0,0,0,.28) 0 14px, rgba(0,0,0,.12) 14px 30px); opacity: .6; }
+  .p14 .tires { left: 60px; top: 175px; width: 640px; filter: drop-shadow(30px 30px 40px rgba(0,0,0,.6)); }
+  .p14 .logo { left: 60px; top: 24px; width: 300px; }
+  .p14 .h { left: 770px; top: 40px; }
+  .p14 .h .k { font-family: Mont; font-weight: 900; font-style: italic; font-size: 46px; color: #fff; text-transform: uppercase; }
+  .p14 .h .k span { background: #fff; color: var(--rojo); padding: 0 12px; }
+  .p14 .echo { font-family: ArchivoBlack; font-size: 160px; line-height: .84; text-transform: uppercase; letter-spacing: -2px; }
+  .p14 .echo:nth-of-type(2) { color: #fff; margin-top: 12px; }
+  .p14 .echo:nth-of-type(3) { color: rgba(255,255,255,.5); }
+  .p14 .echo:nth-of-type(4) { color: rgba(255,255,255,.2); }
+  .p14 .chipwrap { right: 60px; top: 520px; display: flex; gap: 14px; }
+  .p14 .chip { background: var(--negro); color: var(--amarillo); font-size: 24px; padding: 10px 22px; }
+  .p14 .bar { left: 0; right: 0; bottom: 0; height: 120px; background: var(--negro); }
+  .p14 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; background: var(--amarillo); }
+</style></head><body>
+<div class="lona B p14" id="lona">
+  <div class="abs bg tread"></div>
+  <div class="abs side"></div>
+  <img class="abs tires" src="assets/tiresR.png">
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h"><div class="k">Manejamos <span>las mejores</span></div>
+    <div class="echo">Marcas</div><div class="echo">Marcas</div><div class="echo">Marcas</div></div>
+  <div class="abs chipwrap"><span class="chip">Auto</span><span class="chip">Camioneta</span><span class="chip">SUV</span><span class="chip">Todo terreno</span></div>
+  <div class="abs bar" data-contacto data-color="#fff" data-icon="#FFD000"></div>
+</div>
+<script src="common.js"></script></body></html>

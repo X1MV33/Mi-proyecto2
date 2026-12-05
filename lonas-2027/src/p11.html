@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p11 { background: radial-gradient(ellipse at 30% 40%, #F01B22 0%, #B3000C 55%, #5E0006 100%); }
+  .p11 .bg { inset: 0; }
+  .p11 .logo { left: 66px; top: 36px; width: 430px; }
+  .p11 .h { left: 72px; top: 290px; }
+  .p11 .h .l1 { font-family: Mont; font-weight: 900; font-size: 64px; color: #fff; letter-spacing: 12px; text-transform: uppercase; }
+  .p11 .h .l2 { font-size: 230px; color: var(--amarillo); margin-top: 4px; text-shadow: 0 10px 0 rgba(0,0,0,.25); }
+  .p11 .cta { left: 76px; top: 640px; background: var(--amarillo); color: var(--negro); font-size: 32px; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+  .p11 .card { left: 1010px; right: 60px; top: 150px; height: 700px; background: #141414; border-radius: 44px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .p11 .tires { left: 1090px; top: 200px; width: 780px; }
+  .p11 .badge { left: 960px; top: 110px; padding: 18px 30px; border-radius: 26px; background: #fff; color: var(--rojo);
+    font-family: ArchivoBlack; font-size: 34px; line-height: 1.05; text-transform: uppercase; transform: rotate(-6deg); text-align: center;
+    box-shadow: 0 16px 30px rgba(0,0,0,.35); }
+  .p11 .badge small { display: block; color: var(--negro); font-size: 24px; }
+  .p11 .bar { left: 0; right: 0; bottom: 0; height: 132px; background: var(--negro); }
+  .p11 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--amarillo); }
+</style></head><body>
+<div class="lona A p11" id="lona">
+  <div class="abs bg tread"></div>
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h"><div class="l1">Recién</div><div class="anton l2">llegadas</div></div>
+  <div class="abs cta">¡Pregunta por tu medida!</div>
+  <div class="abs card"></div>
+  <img class="abs tires sombra-llanta" src="assets/tiresR.png">
+  <div class="abs badge">Todo terreno<small>A/T</small></div>
+  <div class="abs bar" data-contacto data-color="#fff" data-icon="#FFD000"></div>
+</div>
+<script src="common.js"></script></body></html>
