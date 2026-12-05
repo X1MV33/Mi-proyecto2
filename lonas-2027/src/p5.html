@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p5 { background: radial-gradient(ellipse at 30% 40%, #2b2b2e 0%, var(--negro) 75%); }
+  .p5 .bg { inset: 0; }
+  .p5 .circle { right: 60px; top: 30px; width: 740px; height: 740px; border-radius: 50%; background: var(--amarillo); }
+  .p5 .circle2 { right: 20px; top: -10px; width: 820px; height: 820px; border-radius: 50%; border: 6px solid var(--rojo); }
+  .p5 .stack { right: 190px; top: 22px; height: 770px; filter: drop-shadow(0 25px 30px rgba(0,0,0,.45)); }
+  .p5 .logo { left: 70px; top: 36px; width: 430px; }
+  .p5 .h { left: 76px; top: 290px; }
+  .p5 .h .l1 { font-size: 140px; color: #fff; }
+  .p5 .h .l2 { font-size: 196px; color: var(--amarillo); margin-top: 6px; }
+  .p5 .sub { left: 80px; top: 640px; font-family: Mont; font-weight: 800; font-size: 34px; color: #fff;
+    text-transform: uppercase; letter-spacing: 3px; }
+  .p5 .sub span { color: var(--rojo); }
+  .p5 .serv { left: 80px; top: 700px; }
+  .p5 .serv .chip { border: 3px solid var(--amarillo); color: var(--amarillo); font-size: 22px; padding: 6px 18px; }
+  .p5 .bar { left: 0; right: 0; bottom: 0; height: 110px; background: var(--amarillo); font-size: 29px; }
+  .p5 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--rojo); }
+</style></head>
+<body>
+<div class="lona A p5" id="lona">
+  <div class="abs bg tread"></div>
+  <div class="abs circle2"></div>
+  <div class="abs circle tread-dark"></div>
+  <img class="abs stack" src="assets/stack.png">
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h">
+    <div class="anton l1">¡Tenemos</div>
+    <div class="anton l2">tu medida!</div>
+  </div>
+  <div class="abs sub">Auto <span>●</span> Camioneta <span>●</span> SUV <span>●</span> Todo terreno</div>
+  <div class="abs serv servicios">
+    <span class="chip">Suspensión</span><span class="chip">Frenos</span><span class="chip">Amortiguadores</span>
+  </div>
+  <div class="abs bar" data-contacto data-color="#0E0E0E" data-bg="#FFD000"></div>
+</div>
+<script src="common.js"></script>
+</body></html>

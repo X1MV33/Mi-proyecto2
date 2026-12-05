@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p7 { background: #000; }
+  .p7 .photo { right: 0; top: -120px; height: 1000px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%, #000 100%); }
+  .p7 .logo { left: 70px; top: 40px; width: 440px; }
+  .p7 .h { left: 76px; top: 300px; }
+  .p7 .h .l1 { font-family: Mont; font-weight: 900; font-size: 62px; color: #fff; letter-spacing: 3px; text-transform: uppercase; }
+  .p7 .h .l2 { font-size: 186px; color: var(--amarillo); margin-top: 8px; }
+  .p7 .h .l3 { font-family: Mont; font-weight: 900; font-size: 50px; color: #fff; letter-spacing: 4px; text-transform: uppercase; margin-top: 18px; }
+  .p7 .h .l3 span { color: var(--amarillo); }
+  .p7 .serv { left: 80px; top: 690px; }
+  .p7 .serv .chip { border: 3px solid var(--amarillo); color: var(--amarillo); font-size: 22px; padding: 6px 18px; }
+  .p7 .bar { left: 0; right: 0; bottom: 0; height: 110px; background: var(--amarillo); font-size: 29px; }
+  .p7 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--rojo); }
+</style></head>
+<body>
+<div class="lona A p7" id="lona">
+  <img class="abs photo" src="assets/tires_dark.jpg">
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h">
+    <div class="l1">Calidad que</div>
+    <div class="anton l2">se siente</div>
+    <div class="l3">en cada <span>kilómetro</span></div>
+  </div>
+  <div class="abs serv servicios">
+    <span class="chip">Llantas</span><span class="chip">Suspensión</span><span class="chip">Frenos</span><span class="chip">Amortiguadores</span>
+  </div>
+  <div class="abs bar" data-contacto data-color="#0E0E0E" data-bg="#FFD000"></div>
+</div>
+<script src="common.js"></script>
+</body></html>
