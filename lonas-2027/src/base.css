@@ -1,0 +1,52 @@
+@font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2); }
+@font-face { font-family: ArchivoBlack; src: url(fonts/archivo-black-latin-400-normal.woff2); }
+@font-face { font-family: Mont; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2); }
+@font-face { font-family: Mont; font-weight: 800; src: url(fonts/montserrat-latin-800-normal.woff2); }
+@font-face { font-family: Mont; font-weight: 900; src: url(fonts/montserrat-latin-900-normal.woff2); }
+@font-face { font-family: Mont; font-weight: 900; font-style: italic; src: url(fonts/montserrat-latin-900-italic.woff2); }
+
+:root {
+  --amarillo: #FFD000;
+  --amarillo2: #FFB800;
+  --rojo: #E30613;
+  --rojo2: #A8000B;
+  --negro: #0E0E0E;
+  --grafito: #1C1C1E;
+  --blanco: #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #555; }
+.lona { position: relative; overflow: hidden; font-family: Mont, sans-serif; }
+.lona.A { width: 1950px; height: 900px; }   /* 3.90 x 1.80 m */
+.lona.B { width: 1985px; height: 750px; }   /* 3.97 x 1.50 m */
+.abs { position: absolute; }
+img { display: block; }
+
+/* textura de rodada sutil */
+.tread {
+  background-image:
+    repeating-linear-gradient(60deg, rgba(255,255,255,.035) 0 22px, transparent 22px 64px),
+    repeating-linear-gradient(-60deg, rgba(255,255,255,.035) 0 22px, transparent 22px 64px);
+}
+.tread-dark {
+  background-image:
+    repeating-linear-gradient(60deg, rgba(0,0,0,.06) 0 22px, transparent 22px 64px),
+    repeating-linear-gradient(-60deg, rgba(0,0,0,.06) 0 22px, transparent 22px 64px);
+}
+
+.anton { font-family: Anton, sans-serif; line-height: .9; text-transform: uppercase; }
+.archivo { font-family: ArchivoBlack, sans-serif; line-height: .92; text-transform: uppercase; }
+
+/* barra de contacto */
+.contacto { display: flex; align-items: center; justify-content: center; gap: 46px;
+  font-family: Mont; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+.contacto .dir { font-weight: 600; letter-spacing: .5px; }
+.contacto .tel { display: flex; align-items: center; gap: 14px; font-family: ArchivoBlack; letter-spacing: 1px; }
+.contacto svg { flex: none; }
+
+/* chips de servicios */
+.servicios { display: flex; gap: 18px; }
+.chip { font-family: Mont; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px;
+  padding: 12px 26px; border-radius: 999px; white-space: nowrap; }
+
+.sombra-llanta { filter: drop-shadow(0 30px 30px rgba(0,0,0,.55)); }

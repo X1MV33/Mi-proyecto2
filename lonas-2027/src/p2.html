@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p2 { background: var(--amarillo); }
+  .p2 .bg { inset: 0; }
+  .p2 .panel { left: -260px; top: 0; width: 1150px; height: 900px; background: var(--negro);
+    transform: skewX(-12deg); transform-origin: bottom left; }
+  .p2 .panel-r { left: 893px; top: 0; width: 34px; height: 900px; background: var(--rojo);
+    transform: skewX(-12deg); transform-origin: bottom left; }
+  .p2 .glow { left: 40px; top: 120px; width: 820px; height: 640px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,208,0,.28), transparent); }
+  .p2 .tires { left: 70px; top: 120px; width: 800px; }
+  .p2 .logo { right: 70px; top: 28px; width: 420px; }
+  .p2 .h { left: 1075px; top: 280px; }
+  .p2 .h .l1 { font-size: 168px; color: var(--negro); }
+  .p2 .h .l2 { display: inline-block; margin-top: 18px; padding: 14px 34px 10px; background: var(--rojo);
+    color: #fff; font-size: 116px; transform: skewX(-8deg); box-shadow: 14px 14px 0 var(--negro); }
+  .p2 .sub { left: 1060px; top: 655px; font-family: Mont; font-weight: 800; font-size: 34px; color: var(--negro);
+    text-transform: uppercase; letter-spacing: 2px; }
+  .p2 .sub b { font-weight: 900; }
+  .p2 .serv { left: 70px; top: 40px; }
+  .p2 .serv .chip { border: 4px solid var(--amarillo); color: var(--amarillo); font-size: 26px; padding: 8px 22px; }
+  .p2 .bar { left: 0; right: 0; bottom: 0; height: 110px; background: var(--negro); font-size: 29px; }
+  .p2 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--rojo); }
+</style></head>
+<body>
+<div class="lona A p2" id="lona">
+  <div class="abs bg tread-dark" style="opacity:.5"></div>
+  <div class="abs panel tread"></div>
+  <div class="abs panel-r"></div>
+  <div class="abs glow"></div>
+  <img class="abs tires sombra-llanta" src="assets/tiresR.png">
+  <div class="abs serv servicios">
+    <span class="chip">Suspensión</span><span class="chip">Frenos</span><span class="chip">Amortiguadores</span>
+  </div>
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h">
+    <div class="anton l1">Más agarre</div>
+    <div class="anton l2">menos precio</div>
+  </div>
+  <div class="abs sub">Auto · Camioneta · <b>Todo terreno</b></div>
+  <div class="abs bar" data-contacto data-color="#FFD000" data-bg="#0E0E0E"></div>
+</div>
+<script src="common.js"></script>
+</body></html>

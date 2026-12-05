@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p4 { background: linear-gradient(115deg, var(--rojo) 0%, var(--rojo2) 100%); }
+  .p4 .bg { inset: 0; }
+  /* franjas de velocidad */
+  .p4 .speed { right: -60px; top: 0; width: 1250px; height: 650px; background: var(--amarillo);
+    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+  .p4 .speed2 { right: -60px; top: 0; width: 1290px; height: 650px; background: var(--negro);
+    clip-path: polygon(21.6% 0, 23.2% 0, 1.6% 100%, 0 100%); }
+  .p4 .logo { left: 60px; top: 34px; width: 400px; }
+  .p4 .h { left: 66px; top: 255px; }
+  .p4 .h .l1 { font-size: 160px; color: #fff; text-shadow: 8px 8px 0 rgba(0,0,0,.35); }
+  .p4 .h .l2 { display: inline-block; margin-top: 16px; padding: 10px 28px 6px; background: var(--negro);
+    color: var(--amarillo); font-size: 112px; transform: skewX(-8deg); }
+  .p4 .tires { right: 45px; top: 205px; width: 990px; }
+  .p4 .ground { right: 45px; top: 475px; width: 990px; height: 90px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+  .p4 .serv { right: 60px; top: 50px; }
+  .p4 .serv .chip { background: var(--negro); color: #fff; font-size: 25px; padding: 10px 22px; }
+  .p4 .serv .chip.y { background: var(--rojo); }
+  .p4 .bar { left: 0; right: 0; bottom: 0; height: 100px; background: var(--negro); font-size: 28px; }
+</style></head>
+<body>
+<div class="lona B p4" id="lona">
+  <div class="abs bg tread"></div>
+  <div class="abs speed tread-dark"></div>
+  <div class="abs speed2"></div>
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h">
+    <div class="anton l1">Pisa fuerte</div>
+    <div class="anton l2">paga menos</div>
+  </div>
+  <div class="abs serv servicios">
+    <span class="chip y">Llantas</span><span class="chip">Suspensión</span><span class="chip">Frenos</span><span class="chip">Amortiguadores</span>
+  </div>
+  <div class="abs ground"></div>
+  <img class="abs tires sombra-llanta" src="assets/tires5.png">
+  <div class="abs bar" data-contacto data-color="#fff" data-bg="#0E0E0E" data-icon="#FFD000"></div>
+</div>
+<script src="common.js"></script>
+</body></html>

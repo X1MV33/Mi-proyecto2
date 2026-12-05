@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .p3 { background: radial-gradient(ellipse at 50% 40%, #2a2a2c 0%, var(--negro) 70%); }
+  .p3 .bg { inset: 0; }
+  /* arco amarillo tipo llanta detrás del logo */
+  .p3 .ring { left: -200px; top: -130px; width: 780px; height: 780px; border-radius: 50%;
+    border: 70px solid var(--amarillo); }
+  .p3 .ring2 { left: -125px; top: -55px; width: 630px; height: 630px; border-radius: 50%;
+    border: 14px dashed rgba(255,208,0,.55); }
+  .p3 .logo { left: 30px; top: 150px; width: 500px; }
+  .p3 .h { left: 615px; top: 125px; }
+  .p3 .h .l1 { font-size: 178px; color: var(--amarillo); letter-spacing: 2px; }
+  .p3 .h .l2 { font-family: Anton; font-size: 92px; color: #fff; letter-spacing: 1px; line-height: .95;
+    text-transform: uppercase; margin-top: 12px; white-space: nowrap; }
+  .p3 .h .l2 span { color: var(--rojo); }
+  .p3 .serv { left: 618px; top: 430px; gap: 14px; }
+  .p3 .serv .chip { background: var(--amarillo); color: var(--negro); font-size: 23px; padding: 10px 20px; }
+  .p3 .tires { right: 20px; top: 85px; width: 590px; }
+  .p3 .bar { left: 0; right: 0; bottom: 0; height: 100px; background: var(--rojo); font-size: 28px; }
+  .p3 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; background: var(--amarillo); }
+</style></head>
+<body>
+<div class="lona B p3" id="lona">
+  <div class="abs bg tread"></div>
+  <div class="abs ring"></div>
+  <div class="abs ring2"></div>
+  <img class="abs logo" src="assets/logo.png">
+  <div class="abs h">
+    <div class="anton l1">¡Agárrate</div>
+    <div class="l2">fuerte al camino<span>!</span></div>
+  </div>
+  <div class="abs serv servicios">
+    <span class="chip">Suspensión</span><span class="chip">Frenos</span><span class="chip">Amortiguadores</span>
+  </div>
+  <img class="abs tires sombra-llanta" src="assets/tiresR.png">
+  <div class="abs bar" data-contacto data-color="#fff" data-bg="#E30613"></div>
+</div>
+<script src="common.js"></script>
+</body></html>
