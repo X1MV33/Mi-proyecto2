@@ -38,9 +38,13 @@ img { display: block; }
 .archivo { font-family: ArchivoBlack, sans-serif; line-height: .92; text-transform: uppercase; }
 
 /* barra de contacto */
-.contacto { display: flex; align-items: center; justify-content: center; gap: 46px;
+.contacto { display: flex; align-items: center; justify-content: space-between; padding: 0 60px; gap: 40px;
   font-family: Mont; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
-.contacto .dir { font-weight: 600; letter-spacing: .5px; }
+.contacto .dir { display: flex; align-items: center; gap: 16px; font-weight: 800; letter-spacing: .5px; line-height: 1.18; font-size: 31px; }
+.lona.B .contacto .dir { font-size: 28px; }
+.contacto .tels { display: flex; gap: 22px; }
+.contacto .pill { padding: 10px 30px 10px 22px; border-radius: 999px; font-size: 44px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.lona.B .contacto .pill { font-size: 40px; padding: 8px 28px 8px 20px; }
 .contacto .tel { display: flex; align-items: center; gap: 14px; font-family: ArchivoBlack; letter-spacing: 1px; }
 .contacto svg { flex: none; }
 
@@ -56,5 +60,8 @@ img { display: block; }
 .glass { background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.35);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 36px; }
 .cta { font-family: Mont; font-weight: 900; text-transform: uppercase; border-radius: 999px; padding: 18px 40px; letter-spacing: 1px; }
-.foot { display: flex; align-items: center; justify-content: center; gap: 34px; font-family: ArchivoBlack; font-size: 34px; letter-spacing: 1px; }
-.foot .t { display: flex; align-items: center; gap: 12px; }
+.foot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.foot .tels { display: flex; gap: 18px; }
+.foot .t { display: flex; align-items: center; gap: 12px; font-family: ArchivoBlack; font-size: 38px; letter-spacing: 1px;
+  padding: 8px 26px 8px 18px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+.foot .fdir { display: flex; align-items: center; gap: 10px; font-family: Mont; font-weight: 800; font-size: 23px; text-transform: uppercase; letter-spacing: 0; }
