@@ -4,6 +4,8 @@ const { chromium } = require('playwright');
 let html = fs.readFileSync(path.join(__dirname, 'src.html'), 'utf8');
 html = html.replace(/url\(fonts\/([^)]+)\)/g, (_, f) =>
   `url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', f)).toString('base64')}) format("woff2")`);
+html = html.replace(/src="(letras\/[^"]+\.png)"/g, (_, f) =>
+  `src="data:image/png;base64,${fs.readFileSync(path.join(__dirname, f)).toString('base64')}"`);
 const out = path.join(__dirname, 'Perla_Flyer.html');
 fs.writeFileSync(out, html);
 (async () => {

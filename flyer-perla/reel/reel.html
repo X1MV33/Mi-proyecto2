@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: Play; font-style: italic; font-weight: 800; src: url(../fonts/playfair-display-latin-800-italic.woff2); }
+  @font-face { font-family: Play; font-style: italic; font-weight: 700; src: url(../fonts/playfair-display-latin-700-italic.woff2); }
+  @font-face { font-family: DM; font-weight: 700; src: url(../fonts/dm-sans-latin-700-normal.woff2); }
+  @font-face { font-family: DM; font-weight: 800; src: url(../fonts/dm-sans-latin-800-normal.woff2); }
+  :root { --rosa:#F2A7C3; --fucsia:#E2337A; --vino:#7A1237; --vino2:#4A0820; --crema:#FFF6F0; --tinta:#2B0A17; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#000; }
+  #reel { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:DM, sans-serif; color:var(--tinta);
+    background: linear-gradient(170deg, #FDEBF1 0%, #F7D4E1 55%, #F2BFD3 100%); }
+  .abs { position:absolute; }
+  .blob { border-radius:50%; filter: blur(4px); }
+  .spark { color:var(--fucsia); font-size:54px; line-height:1; }
+  .letter { position:absolute; transform-origin: 50% 100%; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 22px rgba(122,18,55,.3)); }
+  .role { left:0; right:0; text-align:center; font-weight:800; font-size:46px; letter-spacing:12px; text-transform:uppercase; color:var(--fucsia); }
+  .head { left:90px; right:90px; text-align:center; font-family:Play; font-style:italic; font-weight:800; font-size:120px; line-height:1.02; color:var(--vino); }
+  .head span { display:inline-block; }
+  .head .pk { color:var(--fucsia); }
+  .title { left:0; right:0; text-align:center; font-family:Play; font-style:italic; font-weight:800; font-size:110px; color:var(--vino); }
+  .work { left:50%; top:50%; border-radius:30px; overflow:hidden; background:#fff; padding:14px;
+    box-shadow: 0 40px 80px rgba(74,8,32,.32); }
+  .work img { display:block; border-radius:18px; }
+  .wlabel { left:0; right:0; text-align:center; font-weight:800; font-size:44px; color:var(--vino); }
+  .wlabel b { color:var(--fucsia); }
+  .dots { left:0; right:0; display:flex; justify-content:center; gap:16px; }
+  .dots i { width:18px; height:18px; border-radius:50%; background:rgba(122,18,55,.25); }
+  .serv { left:110px; right:110px; height:170px; border-radius:40px; background:rgba(255,255,255,.85); border:3px solid #fff;
+    display:flex; align-items:center; gap:30px; padding:0 40px; box-shadow:0 18px 40px rgba(122,18,55,.12); }
+  .serv .ic { width:100px; height:100px; border-radius:30px; background:var(--vino); display:flex; align-items:center; justify-content:center; flex:none; }
+  .serv .ic svg { width:56px; height:56px; }
+  .serv .tx { font-weight:800; font-size:54px; line-height:1.05; }
+  .extra { left:0; right:0; text-align:center; font-family:Play; font-style:italic; font-weight:700; font-size:58px; color:var(--vino); }
+  .extra span { color:var(--fucsia); }
+  .cta1 { left:0; right:0; text-align:center; font-family:Play; font-style:italic; font-weight:800; font-size:118px; line-height:1.02; color:var(--vino); }
+  .cta1 .pk { color:var(--fucsia); }
+  .contact { left:90px; right:90px; border-radius:60px; background:var(--vino); color:var(--crema); padding:44px 50px;
+    display:flex; flex-direction:column; gap:22px; box-shadow:0 30px 60px rgba(74,8,32,.35); }
+  .contact .row { display:flex; align-items:center; gap:22px; font-weight:800; font-size:58px; }
+  .contact svg { width:64px; height:64px; flex:none; }
+  .btn { left:50%; height:120px; padding:0 60px; border-radius:999px; background:var(--fucsia); color:#fff;
+    display:flex; align-items:center; gap:18px; font-weight:800; font-size:52px; white-space:nowrap; box-shadow:0 20px 40px rgba(226,51,122,.45); }
+</style></head><body>
+<div id="reel">
+  <div class="abs blob" id="b1" style="width:700px;height:700px;background:radial-gradient(circle,rgba(226,51,122,.35),transparent 65%)"></div>
+  <div class="abs blob" id="b2" style="width:800px;height:800px;background:radial-gradient(circle,rgba(255,255,255,.8),transparent 65%)"></div>
+  <div class="abs spark" id="s1">✦</div><div class="abs spark" id="s2" style="color:var(--vino)">✦</div><div class="abs spark" id="s3">✦</div>
+
+  <!-- letras -->
+  <img class="letter" id="L0" src="../letras/P.png">
+  <img class="letter" id="L1" src="../letras/E.png">
+  <img class="letter" id="L2" src="../letras/R.png">
+  <img class="letter" id="L3" src="../letras/L.png">
+  <img class="letter" id="L4" src="../letras/A.png">
+  <div class="abs role" id="role">Diseñadora digital</div>
+
+  <!-- escena 2 -->
+  <div class="abs head" id="head"><span>Tu</span> <span>marca,</span><br><span>lista</span> <span>para</span><br><span class="pk">destacar.</span></div>
+
+  <!-- escena 3: trabajos -->
+  <div class="abs title" id="t3">Mi trabajo <span style="color:var(--fucsia)">✦</span></div>
+  <div class="abs work" id="w1"><img src="img/w1.jpg" style="width:920px"></div>
+  <div class="abs work" id="w2"><img src="img/w2.jpg" style="width:920px"></div>
+  <div class="abs work" id="w3"><img src="img/w3.jpg" style="width:920px"></div>
+  <div class="abs work" id="w4"><img src="img/w4.jpg" style="width:920px"></div>
+  <div class="abs work" id="w5"><img src="img/w5.jpg" style="width:640px"></div>
+  <div class="abs wlabel" id="wl"></div>
+  <div class="abs dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- escena 4: servicios -->
+  <div class="abs title" id="t4">¿Qué hago?</div>
+  <div class="abs serv" id="v1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="13" height="13" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path fill="#F2A7C3" d="M17 10l4.5-3v10L17 14z"/></svg></div><div class="tx">Videos publicitarios</div></div>
+  <div class="abs serv" id="v2"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2"/><path fill="#F2A7C3" d="M12 6.5l1.6 3.6 3.9.4-2.9 2.6.8 3.9L12 15l-3.4 2 .8-3.9-2.9-2.6 3.9-.4z"/></svg></div><div class="tx">Logos e identidad</div></div>
+  <div class="abs serv" id="v3"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="7.5" y="5.5" width="9" height="6" rx="1.5" fill="#F2A7C3"/><path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M8 15h8M8 18h5"/></svg></div><div class="tx">Flyers y promos</div></div>
+  <div class="abs extra" id="ex"><span>+</span> todo lo que sea<br>digital y creativo</div>
+
+  <!-- escena 5: contacto -->
+  <div class="abs cta1" id="c1">Escríbeme<br><span class="pk">y cotizamos</span></div>
+  <div class="abs contact" id="c2">
+    <div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#F2A7C3" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#F2A7C3" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#F2A7C3"/></svg>PerlaDigital</div>
+    <div class="row"><svg viewBox="0 0 32 32"><path fill="#F2A7C3" d="M16 2.5A13.4 13.4 0 0 0 4.4 22.6L2.6 29.4l7-1.8A13.4 13.4 0 1 0 16 2.5z"/><path fill="#7A1237" d="M11.5 9.3c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.6 7.1 6.3 3.5 1.4 4.2 1.1 5 1 .8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.8-1.4c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.8-3.3z"/></svg>824 620 88 96</div>
+  </div>
+  <div class="abs btn" id="c3">¡Mándame mensaje! <span style="font-size:60px">→</span></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const u = (t, a, b) => cl((t - a) / (b - a));                      // progreso 0..1
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eIn = x => x * x * x;
+const back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const bounce = x => x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(11 * x);   // caída con rebote
+const set = (id, o) => { const e = $(id); for (const k in o) e.style[k] = o[k]; };
+
+// escenas (segundos)
+const S2 = 3.4, S3 = 5.6, S4 = 12.2, S5 = 14.4, END = 17.5;
+window.DURATION = END;
+
+let lw = [], ready = false;
+function layoutLetters() {
+  const ov = 0.12;
+  const r = [0,1,2,3,4].map(i => { const im = $('L' + i); return im.naturalWidth / im.naturalHeight; });
+  const H = 940 / (r.reduce((a, b) => a + b, 0) - ov * 4);     // que la palabra quepa en 940 px
+  lw = r.map(k => k * H);
+  const total = lw.reduce((a, b) => a + b, 0) - ov * H * 4;
+  let x = (1080 - total) / 2;
+  window.LX = lw.map(w => { const r = x; x += w - ov * H; return r; });
+  window.LH = H;
+}
+
+window.render = function (t) {
+  if (!window.LX) layoutLetters();
+  // fondo vivo
+  set('b1', { left: (620 + 80 * Math.sin(t * .6)) + 'px', top: (-120 + 60 * Math.cos(t * .5)) + 'px' });
+  set('b2', { left: (-300 + 70 * Math.cos(t * .4)) + 'px', top: (1150 + 80 * Math.sin(t * .45)) + 'px' });
+  [['s1', 90, 360, 0], ['s2', 960, 820, 1.3], ['s3', 140, 1500, 2.2]].forEach(([id, x, y, ph]) => {
+    const k = 0.6 + 0.4 * Math.sin(t * 3 + ph);
+    set(id, { left: x + 'px', top: y + 'px', transform: `scale(${k}) rotate(${t * 40 + ph * 50}deg)`, opacity: 0.4 + 0.6 * k });
+  });
+
+  // ---------- letras ----------
+  // posición grande (centro) -> pequeña arriba (desde escena 2) -> centro-arriba en cierre
+  const toTop = eOut(u(t, S2, S2 + 0.6));
+  const inEnd = eOut(u(t, S5, S5 + 0.6));
+  let scale = 1 - 0.5 * toTop + 0.12 * inEnd;
+  let baseY = 1060 - (1060 - 300) * toTop;                    // línea base de las letras
+  baseY = baseY + (430 - baseY) * inEnd;
+  const H = LH * scale;
+  const tot = LX[4] + lw[4] - LX[0];
+  const x0 = 540 - tot * scale / 2;
+  for (let i = 0; i < 5; i++) {
+    const st = 0.25 + i * 0.28;
+    const p = u(t, st, st + 0.9);
+    const y = -1100 * (1 - bounce(p));
+    // aplastado al tocar el piso
+    const imp = Math.max(0, Math.sin(cl((t - st - 0.32) / 0.35) * Math.PI)) * (p < 1 ? 1 : 0);
+    const sx = 1 + 0.16 * imp, sy = 1 - 0.18 * imp;
+    const wob = t > S2 ? Math.sin(t * 2.2 + i * 0.9) * 8 * scale : 0;       // flotan suave
+    set('L' + i, {
+      height: H + 'px', left: (x0 + (LX[i] - LX[0]) * scale) + 'px', top: (baseY - H + y + wob) + 'px',
+      transform: `scale(${sx},${sy})`, opacity: p > 0 ? 1 : 0, display: (t > S3 - 0.1 && t < S5 - 0.05) ? 'none' : 'block'
+    });
+  }
+  // las letras salen en escena 3 y regresan en la 5
+  const r1 = u(t, 1.9, 2.5);
+  const roleOut = u(t, S3 - 0.4, S3);
+  set('role', { top: (baseY + 30 * (1 - scale) + 40 + 30 * (1 - eOut(r1))) + 'px', fontSize: (42 * (0.75 + 0.25 * scale)) + 'px',
+    opacity: (eOut(r1) * (1 - roleOut) + (t > S5 ? eOut(u(t, S5 + 0.3, S5 + 0.8)) : 0)) });
+
+  // ---------- escena 2: frase ----------
+  const hs = [...$('head').querySelectorAll('span')];
+  hs.forEach((s, i) => {
+    const p = u(t, S2 + 0.5 + i * 0.22, S2 + 0.95 + i * 0.22);
+    s.style.opacity = eOut(p); s.style.transform = `translateY(${60 * (1 - eOut(p))}px) scale(${0.6 + 0.4 * back(p)})`;
+  });
+  const hOut = u(t, S3 - 0.35, S3);
+  set('head', { top: '820px', opacity: 1 - hOut, transform: `translateY(${-80 * eIn(hOut)}px)` });
+
+  // ---------- escena 3: trabajos ----------
+  const tIn = u(t, S3, S3 + 0.4), tOut = u(t, S4 - 0.3, S4);
+  set('t3', { top: (380 + 40 * (1 - eOut(tIn))) + 'px', opacity: eOut(tIn) * (1 - tOut) });
+  const labels = ['Lona publicitaria <b>· Deja huella</b>', 'Lona publicitaria <b>· Llantera</b>', 'Lona publicitaria <b>· Rueda tranquilo</b>', 'Lona publicitaria <b>· Servicio de llantas</b>', 'Flyer para <b>Instagram</b>'];
+  const slot = (S4 - S3 - 0.3) / 5;
+  let cur = -1;
+  for (let i = 0; i < 5; i++) {
+    const a = S3 + 0.3 + i * slot, b = a + slot;
+    const pin = eOut(u(t, a, a + 0.45)), pout = eIn(u(t, b - 0.35, b));
+    const vis = t >= a && t < b;
+    if (vis) cur = i;
+    const x = 1300 * (1 - pin) - 1300 * pout;
+    const rot = (i % 2 ? 3 : -3) * (1 - pin) + (i % 2 ? -1.5 : 1.5);
+    const zoom = 1 + 0.04 * u(t, a, b);
+    set('w' + (i + 1), { transform: `translate(calc(-50% + ${x}px), -50%) rotate(${rot}deg) scale(${zoom})`, opacity: vis ? 1 : 0, top: (i === 4 ? 1080 : 1000) + 'px' });
+  }
+  const lIn = cur >= 0 ? eOut(u(t, S3 + 0.3 + cur * slot + 0.2, S3 + 0.3 + cur * slot + 0.6)) : 0;
+  $('wl').innerHTML = cur >= 0 ? labels[cur] : '';
+  set('wl', { top: (cur === 4 ? 1740 : 1380) + 'px', opacity: lIn * (1 - tOut) });
+  [...$('dots').children].forEach((d, i) => { d.style.background = i === cur ? '#E2337A' : 'rgba(122,18,55,.25)'; d.style.width = i === cur ? '44px' : '18px'; d.style.borderRadius = '9px'; });
+  set('dots', { top: (cur === 4 ? 1820 : 1490) + 'px', opacity: (t > S3 + 0.3 && t < S4) ? 1 - tOut : 0 });
+
+  // ---------- escena 4: servicios ----------
+  const sIn = u(t, S4, S4 + 0.4), sOut = u(t, S5 - 0.3, S5);
+  set('t4', { top: (460 + 40 * (1 - eOut(sIn))) + 'px', opacity: eOut(sIn) * (1 - sOut) });
+  ['v1', 'v2', 'v3'].forEach((id, i) => {
+    const p = u(t, S4 + 0.2 + i * 0.25, S4 + 0.75 + i * 0.25);
+    set(id, { top: (700 + i * 220) + 'px', opacity: cl(p * 3) * (1 - sOut), transform: `translateX(${-500 * (1 - eOut(p))}px) scale(${0.8 + 0.2 * back(p)})` });
+  });
+  const ep = u(t, S4 + 1.1, S4 + 1.5);
+  set('ex', { top: '1400px', opacity: eOut(ep) * (1 - sOut), transform: `scale(${0.7 + 0.3 * back(ep)})` });
+
+  // ---------- escena 5: contacto ----------
+  const c1 = u(t, S5 + 0.3, S5 + 0.8), c2 = u(t, S5 + 0.6, S5 + 1.1), c3 = u(t, S5 + 0.9, S5 + 1.4);
+  set('c1', { top: '760px', opacity: eOut(c1), transform: `scale(${0.7 + 0.3 * back(c1)})` });
+  set('c2', { top: '1100px', opacity: eOut(c2), transform: `translateY(${120 * (1 - eOut(c2))}px)` });
+  const pulse = t > S5 + 1.4 ? 1 + 0.04 * Math.sin((t - S5) * 6) : 1;
+  set('c3', { top: '1470px', opacity: eOut(c3), transform: `translateX(-50%) scale(${(0.6 + 0.4 * back(c3)) * pulse})` });
+};
+</script>
+</body></html>

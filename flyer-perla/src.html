@@ -41,11 +41,13 @@
   .spark { color: var(--fucsia); font-size: 46px; line-height: 1; }
 
   /* encabezado */
-  .brand { left: 70px; top: 54px; display: flex; align-items: center; gap: 18px; }
+  .brand { left: 62px; top: 34px; display: flex; align-items: center; gap: 18px; }
   .brand .mono { width: 76px; height: 76px; border-radius: 50%; background: var(--vino); color: var(--crema);
     display: flex; align-items: center; justify-content: center; font-family: Play; font-style: italic; font-weight: 800; font-size: 46px;
     box-shadow: 0 8px 20px rgba(122,18,55,.3); }
   .brand .name { font-family: Play; font-weight: 700; font-size: 54px; color: var(--vino); line-height: 1; }
+  .brand .word3d { height: 100px; display: block; margin-left: -6px;
+    filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 12px 16px rgba(122,18,55,.35)); }
   .brand .role { font-weight: 800; font-size: 27px; letter-spacing: 5px; text-transform: uppercase; color: var(--fucsia); margin-top: 6px; }
   .avail { right: 70px; top: 70px; padding: 12px 24px; border-radius: 999px; background: #fff;
     font-weight: 800; font-size: 26px; color: var(--vino); display: flex; align-items: center; gap: 10px;
@@ -144,8 +146,7 @@
   <div class="abs spark" style="left:1000px;top:1060px;font-size:30px;color:var(--vino)">✦</div>
 
   <div class="abs brand">
-    <div class="mono">P</div>
-    <div><div class="name">Perla</div><div class="role">Diseñadora digital</div></div>
+    <div><img class="word3d" src="letras/PERLA.png" alt="Perla"><div class="role">Diseñadora digital</div></div>
   </div>
   <div class="abs avail"><i></i>Agenda abierta</div>
 
@@ -172,7 +173,7 @@
   <!-- piezas que salen de la publicación -->
   <div class="abs pop phone"><div class="scr"><div class="notch"></div><div class="rec">● REC</div><div class="play"></div><div class="tl"></div></div></div>
   <div class="abs pop mini"><div class="im"></div><div class="t1"></div><div class="t2"></div><div class="tag">PROMO</div></div>
-  <div class="abs pop logo-card"><div class="lg">P</div><div class="sw"><i style="background:#7A1237"></i><i style="background:#E2337A"></i><i style="background:#F2A7C3"></i><i style="background:#F7A23B"></i></div></div>
+  <div class="abs pop logo-card"><img src="letras/P.png" style="height:120px;margin:-6px 0 -10px"><div class="sw"><i style="background:#7A1237"></i><i style="background:#E2337A"></i><i style="background:#F2A7C3"></i><i style="background:#F7A23B"></i></div></div>
   <div class="abs likes">
     <svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M12 21s-7.5-4.6-10-9.2C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.8 1.3 4.8 2.8 1-1.5 2.6-2.8 4.8-2.8 3.9 0 5.8 4.1 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
     + clientes
