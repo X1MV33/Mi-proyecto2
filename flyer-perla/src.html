@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Perla · Diseñadora digital</title>
+<style>
+  @font-face { font-family: Play; font-style: italic; font-weight: 700; src: url(fonts/playfair-display-latin-700-italic.woff2); }
+  @font-face { font-family: Play; font-style: italic; font-weight: 800; src: url(fonts/playfair-display-latin-800-italic.woff2); }
+  @font-face { font-family: Play; font-style: normal; font-weight: 700; src: url(fonts/playfair-display-latin-700-normal.woff2); }
+  @font-face { font-family: DM; font-weight: 500; src: url(fonts/dm-sans-latin-500-normal.woff2); }
+  @font-face { font-family: DM; font-weight: 700; src: url(fonts/dm-sans-latin-700-normal.woff2); }
+  @font-face { font-family: DM; font-weight: 800; src: url(fonts/dm-sans-latin-800-normal.woff2); }
+
+  :root {
+    --blush: #F7D9E3;
+    --rosa: #F2A7C3;
+    --fucsia: #E2337A;
+    --vino: #7A1237;
+    --vino2: #4A0820;
+    --crema: #FFF6F0;
+    --tinta: #2B0A17;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ddd; }
+  body { display: flex; justify-content: center; }
+
+  #flyer {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    font-family: DM, sans-serif; color: var(--tinta);
+    background:
+      radial-gradient(circle at 88% 8%, rgba(226,51,122,.28) 0, transparent 34%),
+      radial-gradient(circle at 6% 70%, rgba(242,167,195,.75) 0, transparent 38%),
+      linear-gradient(170deg, #FCE9EF 0%, var(--blush) 55%, #F4C9D8 100%);
+  }
+  .abs { position: absolute; }
+
+  /* aros decorativos */
+  .ring { border-radius: 50%; border: 3px solid rgba(122,18,55,.16); }
+  .ring.r1 { width: 520px; height: 520px; right: -200px; top: -170px; }
+  .ring.r2 { width: 380px; height: 380px; left: -190px; bottom: 300px; border-style: dashed; }
+  .spark { color: var(--fucsia); font-size: 46px; line-height: 1; }
+
+  /* encabezado */
+  .brand { left: 70px; top: 54px; display: flex; align-items: center; gap: 18px; }
+  .brand .mono { width: 76px; height: 76px; border-radius: 50%; background: var(--vino); color: var(--crema);
+    display: flex; align-items: center; justify-content: center; font-family: Play; font-style: italic; font-weight: 800; font-size: 46px;
+    box-shadow: 0 8px 20px rgba(122,18,55,.3); }
+  .brand .name { font-family: Play; font-weight: 700; font-size: 54px; color: var(--vino); line-height: 1; }
+  .brand .role { font-weight: 800; font-size: 27px; letter-spacing: 5px; text-transform: uppercase; color: var(--fucsia); margin-top: 6px; }
+  .avail { right: 70px; top: 70px; padding: 12px 24px; border-radius: 999px; background: #fff;
+    font-weight: 800; font-size: 26px; color: var(--vino); display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 20px rgba(122,18,55,.12); }
+  .avail i { width: 14px; height: 14px; border-radius: 50%; background: #2BC46D; box-shadow: 0 0 0 5px rgba(43,196,109,.2); }
+
+  /* tarjeta tipo publicación */
+  .post { left: 110px; top: 190px; width: 860px; height: 720px; border-radius: 40px; background: #fff;
+    box-shadow: 0 40px 80px rgba(74,8,32,.22); }
+  .post .head { position: absolute; left: 34px; top: 26px; right: 34px; display: flex; align-items: center; gap: 16px; }
+  .post .avatar { width: 58px; height: 58px; border-radius: 50%; padding: 3px;
+    background: conic-gradient(var(--fucsia), #F7A23B, var(--fucsia)); }
+  .post .avatar div { width: 100%; height: 100%; border-radius: 50%; background: var(--vino); border: 3px solid #fff; color: var(--crema);
+    display: flex; align-items: center; justify-content: center; font-family: Play; font-style: italic; font-weight: 800; font-size: 26px; }
+  .post .user { font-weight: 800; font-size: 28px; }
+  .post .verif { width: 26px; height: 26px; }
+  .post .dots { margin-left: auto; font-weight: 800; font-size: 36px; letter-spacing: 2px; color: var(--tinta); line-height: 0; }
+
+  .post .media { position: absolute; left: 34px; right: 34px; top: 106px; height: 420px; border-radius: 26px; overflow: hidden;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(226,51,122,.9) 0, transparent 45%),
+      radial-gradient(circle at 10% 100%, rgba(242,167,195,.55) 0, transparent 45%),
+      linear-gradient(135deg, var(--vino2) 0%, var(--vino) 60%, #A21A50 100%); }
+  .post .media::after { content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.08) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+  .headline { position: absolute; left: 50px; top: 52px; width: 480px; z-index: 2;
+    font-family: Play; font-style: italic; font-weight: 800; font-size: 82px; line-height: 1.02; color: var(--crema); }
+  .headline em { font-style: italic; color: var(--rosa); }
+
+  .post .bar { position: absolute; left: 40px; right: 40px; top: 548px; display: flex; align-items: center; gap: 26px; }
+  .post .bar svg { width: 44px; height: 44px; }
+  .post .bar .save { margin-left: auto; }
+  .post .caption { position: absolute; left: 40px; right: 30px; top: 606px; font-size: 32px; line-height: 1.28; font-weight: 500; color: #3a1a27; }
+  .post .caption b { font-weight: 800; color: var(--tinta); }
+
+  /* elementos que salen de la publicación (efecto 3D) */
+  .pop { z-index: 5; filter: drop-shadow(0 24px 28px rgba(74,8,32,.35)); }
+  .phone { right: 54px; top: 132px; width: 230px; height: 440px; border-radius: 36px; background: #1b0b12; padding: 10px; transform: rotate(8deg); }
+  .phone .scr { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; position: relative;
+    background: linear-gradient(165deg, var(--rosa) 0%, var(--fucsia) 55%, var(--vino) 100%); }
+  .phone .notch { position: absolute; left: 50%; top: 10px; width: 70px; height: 20px; margin-left: -35px; border-radius: 12px; background: #1b0b12; z-index: 2; }
+  .phone .play { position: absolute; left: 50%; top: 42%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
+    background: rgba(255,255,255,.95); display: flex; align-items: center; justify-content: center; }
+  .phone .play::after { content: ""; border-left: 34px solid var(--fucsia); border-top: 21px solid transparent; border-bottom: 21px solid transparent; margin-left: 8px; }
+  .phone .tl { position: absolute; left: 18px; right: 18px; bottom: 54px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.35); }
+  .phone .tl::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 62%; border-radius: 4px; background: #fff; }
+  .phone .rec { position: absolute; left: 18px; top: 44px; padding: 4px 12px; border-radius: 8px; background: rgba(0,0,0,.35); color: #fff; font-weight: 800; font-size: 16px; letter-spacing: 1px; }
+
+  .logo-card { left: 790px; top: 560px; width: 200px; height: 200px; border-radius: 32px; background: var(--crema); transform: rotate(9deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .logo-card .lg { width: 100px; height: 100px; border-radius: 50%; background: var(--fucsia); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-family: Play; font-style: italic; font-weight: 800; font-size: 64px; }
+  .logo-card .sw { display: flex; gap: 8px; }
+  .logo-card .sw i { width: 26px; height: 26px; border-radius: 50%; }
+
+  .mini { left: 600px; top: 92px; width: 150px; height: 190px; border-radius: 18px; background: #fff; transform: rotate(-12deg); padding: 14px; z-index: 4; }
+  .mini .im { height: 92px; border-radius: 10px; background: linear-gradient(135deg, #F7A23B, var(--fucsia)); }
+  .mini .t1 { height: 14px; margin-top: 14px; border-radius: 7px; background: var(--vino); width: 85%; }
+  .mini .t2 { height: 10px; margin-top: 10px; border-radius: 5px; background: var(--rosa); width: 60%; }
+  .mini .tag { position: absolute; right: -18px; bottom: 16px; padding: 6px 12px; border-radius: 999px; background: var(--fucsia); color: #fff; font-weight: 800; font-size: 16px; }
+
+  .likes { left: 60px; top: 640px; padding: 14px 22px; border-radius: 22px; background: var(--fucsia); color: #fff; z-index: 6;
+    display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; transform: rotate(-4deg);
+    box-shadow: 0 16px 30px rgba(226,51,122,.4); }
+  .likes::after { content: ""; position: absolute; left: 40px; bottom: -14px; border-top: 16px solid var(--fucsia); border-left: 12px solid transparent; border-right: 12px solid transparent; }
+
+  /* servicios */
+  .servs { left: 70px; right: 70px; top: 950px; display: flex; gap: 24px; }
+  .serv { flex: 1; height: 138px; border-radius: 28px; background: rgba(255,255,255,.75); border: 2px solid #fff;
+    display: flex; align-items: center; gap: 16px; padding: 0 20px; box-shadow: 0 10px 24px rgba(122,18,55,.08); }
+  .serv .ic { width: 66px; height: 66px; flex: none; border-radius: 20px; background: var(--vino); display: flex; align-items: center; justify-content: center; }
+  .serv .ic svg { width: 36px; height: 36px; }
+  .serv .tx { font-weight: 800; font-size: 28px; line-height: 1.12; color: var(--tinta); }
+  .extra { left: 0; right: 0; top: 1112px; text-align: center; font-family: Play; font-style: italic; font-weight: 700; font-size: 38px; color: var(--vino); }
+  .extra span { color: var(--fucsia); }
+
+  /* llamado a la acción */
+  .cta { left: 70px; right: 70px; top: 1188px; height: 110px; border-radius: 999px; background: var(--vino);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 44px; box-shadow: 0 20px 40px rgba(74,8,32,.3); }
+  .cta .l { color: var(--crema); }
+  .cta .l .t { font-weight: 800; font-size: 36px; line-height: 1.1; }
+  .cta .l .c { display: flex; align-items: center; gap: 22px; margin-top: 4px; font-weight: 700; font-size: 29px; color: var(--rosa); }
+  .cta .l .c span { display: flex; align-items: center; gap: 8px; }
+  .cta .l .c svg { width: 28px; height: 28px; }
+  .cta .btn { height: 82px; padding: 0 34px; border-radius: 999px; background: var(--fucsia); color: #fff;
+    display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; }
+  .cta .btn svg { width: 30px; height: 30px; }
+</style>
+</head>
+<body>
+<div id="flyer">
+  <div class="abs ring r1"></div>
+  <div class="abs ring r2"></div>
+  <div class="abs spark" style="left:980px;top:300px">✦</div>
+  <div class="abs spark" style="left:48px;top:225px;font-size:34px">✦</div>
+  <div class="abs spark" style="left:1000px;top:1060px;font-size:30px;color:var(--vino)">✦</div>
+
+  <div class="abs brand">
+    <div class="mono">P</div>
+    <div><div class="name">Perla</div><div class="role">Diseñadora digital</div></div>
+  </div>
+  <div class="abs avail"><i></i>Agenda abierta</div>
+
+  <!-- publicación -->
+  <div class="abs post">
+    <div class="head">
+      <div class="avatar"><div>P</div></div>
+      <div class="user">PerlaDigital</div>
+      <svg class="verif" viewBox="0 0 24 24"><path fill="#E2337A" d="M12 1l2.6 2.3 3.4-.6 1 3.3 3.1 1.5-.9 3.4 1.8 3-2.8 2-.1 3.5-3.5.4-1.9 2.9-3.2-1.4-3.2 1.4-1.9-2.9-3.5-.4-.1-3.5L.7 15.9l1.8-3-.9-3.4L4.7 8l1-3.3 3.4.6z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.3l3 3 6-6"/></svg>
+      <div class="dots">···</div>
+    </div>
+    <div class="media">
+      <div class="headline">Tu marca, lista para <em>destacar.</em></div>
+    </div>
+    <div class="bar">
+      <svg viewBox="0 0 24 24"><path fill="#E2337A" d="M12 21s-7.5-4.6-10-9.2C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.8 1.3 4.8 2.8 1-1.5 2.6-2.8 4.8-2.8 3.9 0 5.8 4.1 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
+      <svg viewBox="0 0 24 24"><path fill="none" stroke="#2B0A17" stroke-width="2" stroke-linejoin="round" d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5z"/></svg>
+      <svg viewBox="0 0 24 24"><path fill="none" stroke="#2B0A17" stroke-width="2" stroke-linejoin="round" d="M22 3L9.2 13.2M22 3l-6.5 18-4.3-7.8L3 9.5z"/></svg>
+      <svg class="save" style="display:none" viewBox="0 0 24 24"><path fill="none" stroke="#2B0A17" stroke-width="2" stroke-linejoin="round" d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+    </div>
+    <div class="caption"><b>PerlaDigital</b> Diseño creativo que hace que tu negocio se vea profesional y atraiga clientes.</div>
+  </div>
+
+  <!-- piezas que salen de la publicación -->
+  <div class="abs pop phone"><div class="scr"><div class="notch"></div><div class="rec">● REC</div><div class="play"></div><div class="tl"></div></div></div>
+  <div class="abs pop mini"><div class="im"></div><div class="t1"></div><div class="t2"></div><div class="tag">PROMO</div></div>
+  <div class="abs pop logo-card"><div class="lg">P</div><div class="sw"><i style="background:#7A1237"></i><i style="background:#E2337A"></i><i style="background:#F2A7C3"></i><i style="background:#F7A23B"></i></div></div>
+  <div class="abs likes">
+    <svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M12 21s-7.5-4.6-10-9.2C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.8 1.3 4.8 2.8 1-1.5 2.6-2.8 4.8-2.8 3.9 0 5.8 4.1 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    + clientes
+  </div>
+
+  <!-- servicios -->
+  <div class="abs servs">
+    <div class="serv">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="13" height="13" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path fill="#F2A7C3" d="M17 10l4.5-3v10L17 14z"/></svg></div>
+      <div class="tx">Videos<br>publicitarios</div>
+    </div>
+    <div class="serv">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2"/><path fill="#F2A7C3" d="M12 6.5l1.6 3.6 3.9.4-2.9 2.6.8 3.9L12 15l-3.4 2 .8-3.9-2.9-2.6 3.9-.4z"/></svg></div>
+      <div class="tx">Logos e<br>identidad</div>
+    </div>
+    <div class="serv">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="7.5" y="5.5" width="9" height="6" rx="1.5" fill="#F2A7C3"/><path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M8 15h8M8 18h5"/></svg></div>
+      <div class="tx">Flyers y<br>promos</div>
+    </div>
+  </div>
+  <div class="abs extra"><span>+</span> todo lo que sea digital y creativo</div>
+
+  <!-- llamado a la acción -->
+  <div class="abs cta">
+    <div class="l">
+      <div class="t">Escríbeme y cotizamos</div>
+      <div class="c">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#F2A7C3" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#F2A7C3" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#F2A7C3"/></svg>PerlaDigital</span>
+        <span><svg viewBox="0 0 32 32"><path fill="#F2A7C3" d="M16 2.5A13.4 13.4 0 0 0 4.4 22.6L2.6 29.4l7-1.8A13.4 13.4 0 1 0 16 2.5z"/><path fill="#7A1237" d="M11.5 9.3c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.6 7.1 6.3 3.5 1.4 4.2 1.1 5 1 .8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.8-1.4c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.8-3.3z"/></svg>824 620 88 96</span>
+      </div>
+    </div>
+    <div class="btn">Cotizar<svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+</div>
+</body>
+</html>
