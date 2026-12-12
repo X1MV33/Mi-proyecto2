@@ -45,6 +45,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #modeB{display:flex;align-items:center;gap:6px;background:var(--butter);color:var(--ink);font-weight:900;font-size:15px;padding:0 14px;border-radius:22px;min-height:40px}
 #modeB svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
 #edit.reading #readHint{display:block}
+#spread{position:absolute;display:none;perspective:2600px}
+#edit.reading #spread{display:block}
+#edit.reading #page{visibility:hidden}
+.side{position:absolute;top:0;width:50%;height:100%;overflow:hidden;cursor:pointer}
+.side .pg{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+#spL{left:0}#spR{left:50%}
+#spL::after,#spR::after,.leaf .face::after{content:"";position:absolute;top:0;bottom:0;width:22%;pointer-events:none;z-index:5}
+#spL::after,.leaf .back::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.32),rgba(0,0,0,.1) 30%,transparent)}
+#spR::after,.leaf .front::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.1) 30%,transparent)}
+.blank{display:flex;align-items:center;justify-content:center}
+.blank span{font:700 60px/1.1 Caveat,cursive;color:#b9a988;text-align:center;padding:80px}
+.leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;z-index:20;pointer-events:none}
+.leaf .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .back{transform:rotateY(180deg)}
+.leaf .face .pg{position:absolute;left:0;top:0;transform-origin:0 0}
+.leaf .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0));opacity:0;z-index:6}
 #readHint{display:none;text-align:center;color:var(--cream);opacity:.8;font-size:14px;padding:4px 16px calc(12px + env(safe-area-inset-bottom))}
 #etop{display:flex;align-items:center;gap:4px;padding:max(8px,env(safe-area-inset-top)) 10px 6px;color:var(--cream)}
 #etop .t{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;font:700 24px/1 Caveat,cursive;color:var(--butter);white-space:nowrap}
@@ -189,12 +205,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <div id="stageWrap">
     <div id="bookBack"></div>
     <div id="page"><div class="pg" id="pg"></div><div class="spine"></div></div>
+    <div id="spread"><div class="side" id="spL"></div><div class="side" id="spR"></div></div>
     <button class="dog" id="dogPrev" type="button" aria-label="Página anterior"></button>
     <button class="dog" id="dogNext" type="button" aria-label="Página siguiente"></button>
     <canvas id="drawCv"></canvas>
     <div id="handle"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2"/><path d="M20 4v5h-5"/></svg></div>
   </div>
-  <div id="readHint">Desliza o toca la esquina para pasar la hoja · “Editar” para decorar</div>
+  <div id="readHint">Desliza para pasar la hoja · toca una página para decorarla</div>
   <div id="ctx">
     <button id="cFront" type="button"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 012-2h10"/></svg>Al frente</button>
     <button id="cBack" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="12" height="12" rx="2"/><path d="M20 8v10a2 2 0 01-2 2H8"/></svg>Atrás</button>
@@ -409,8 +426,20 @@ function cloudStore(db, assets, uid) {
   const col = db.collection('data/users/' + uid);
   return {
     kind: 'cloud',
-    async list() { const s = await col.get(); return s.docs.map(d => ({ ...d.data(), id: d.id })); },
-    async save(p) { await col.doc(p.id).set(JSON.parse(JSON.stringify(p))); },
+    // wait for the server's answer, never a stale copy cached on the phone
+    list() {
+      return new Promise((res, rej) => {
+        let done = false, un = null;
+        const finish = (fn, v) => { if (done) return; done = true; clearTimeout(t); setTimeout(() => un && un(), 0); fn(v); };
+        const t = setTimeout(() => { col.get().then(s => finish(res, s.docs.map(d => ({ ...d.data(), id: d.id })))).catch(e => finish(rej, e)); }, 20000);
+        un = col.onSnapshot(s => { if (!s.metadata.fromCache) finish(res, s.docs.map(d => ({ ...d.data(), id: d.id }))); }, e => finish(rej, e));
+      });
+    },
+    async save(p) {
+      const body = JSON.parse(JSON.stringify(p));
+      try { await col.doc(p.id).set(body); }
+      catch (e) { if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 800 + Math.random() * 800)); await col.doc(p.id).set(body); } else throw e; }
+    },
     async remove(id) { await col.doc(id).delete(); },
     async putImg(blob) { const a = await assets.upload(blob); urlCache['a:' + a.id] = a.url || '/_blob/' + a.id; return 'a:' + a.id; },
     async url(ref) {
@@ -423,19 +452,47 @@ const timeout = (ms) => new Promise(r => setTimeout(() => r(null), ms));
 async function pickStore() {
   try {
     if (window.claude && claude.use) {
-      const got = await Promise.race([Promise.all([claude.use('db'), claude.use('assets'), claude.use('user')]), timeout(9000)]);
+      const slow = setTimeout(() => { $('#load').textContent = 'Conectando con tu cuenta…'; }, 6000);
+      const got = await Promise.race([Promise.all([claude.use('db'), claude.use('assets'), claude.use('user')]), timeout(40000)]);
+      clearTimeout(slow);
       if (got) {
         const [db, assets, user] = got;
         const uid = user ? await user.id() : null;
         if (db && assets && uid) {
           const s = cloudStore(db, assets, uid);
-          await Promise.race([s.list(), new Promise((_, rej) => setTimeout(() => rej(new Error('lento')), 12000))]);
+          s.first = await s.list();
           return s;
         }
       }
     }
   } catch (e) { console.warn('nube no disponible', e); }
   return localStore();
+}
+
+async function migrateLocal(all) {
+  // work that was saved only on this phone (if the account was unreachable) goes up to the account
+  let local = [];
+  try { local = await localStore().list(); } catch (_) { return all; }
+  if (!local.length) return all;
+  const byId = Object.fromEntries(all.map(d => [d.id, d])), L = localStore();
+  const up = async ref => { if (typeof ref !== 'string' || !ref.startsWith('i:')) return ref; const b = await idb.tx('imgs', 'readonly', st => st.get(ref.slice(2))); return b ? store.putImg(b) : ref; };
+  let moved = 0;
+  for (const d of local) {
+    try {
+      const c = byId[d.id];
+      if (d.kind === 'lib') { const items = []; for (const r of d.items || []) items.push(await up(r)); const merged = { id: 'library', kind: 'lib', items: [...new Set([...(c ? c.items || [] : []), ...items])] }; await store.save(merged); byId.library = merged; }
+      else if (c && (c.t || 0) >= (d.t || 0)) { /* account copy is newer */ }
+      else {
+        const nd = JSON.parse(JSON.stringify(d));
+        if (nd.bgi) nd.bgi = await up(nd.bgi);
+        for (const e of nd.els || []) if (e.src) e.src = await up(e.src);
+        await store.save(nd); byId[nd.id] = nd; moved++;
+      }
+      await L.remove(d.id);
+    } catch (e) { console.warn('no se pudo subir', d.id, e); }
+  }
+  if (moved) setTimeout(() => toast(`Recuperé ${moved} ${moved === 1 ? 'página que estaba' : 'páginas que estaban'} solo en este teléfono`, 4000), 800);
+  return Object.values(byId);
 }
 
 /* ---------- state ---------- */
@@ -484,8 +541,19 @@ async function renderPage() {
   pg.innerHTML = await pageHTML(cur);
   markSel();
 }
+let spS = .3;
+function fitSpread(r) {
+  spS = Math.min((r.width - 36) / (2 * W), (r.height - 30) / H);
+  const w = 2 * W * spS, h = H * spS, L = (r.width - w) / 2, T = (r.height - h) / 2, sp = $('#spread').style;
+  sp.left = L + 'px'; sp.top = T + 'px'; sp.width = w + 'px'; sp.height = h + 'px';
+  document.querySelectorAll('#spread .pg, .leaf .pg').forEach(p => p.style.transform = `scale(${spS})`);
+  const bb = $('#bookBack').style; bb.left = L - 9 + 'px'; bb.top = T - 9 + 'px'; bb.width = w + 18 + 'px'; bb.height = h + 18 + 'px';
+  const dn = $('#dogNext').style, dp = $('#dogPrev').style;
+  dn.left = L + w - 52 + 'px'; dn.top = T + h - 52 + 'px'; dp.left = L + 'px'; dp.top = T + h - 52 + 'px';
+}
 function fit() {
   const wrap = $('#stageWrap'), r = wrap.getBoundingClientRect();
+  if ($('#edit').classList.contains('reading')) { fitSpread(r); $('#handle').style.display = 'none'; return; }
   const s = Math.min((r.width - 24) / W, (r.height - 24) / H);
   const pgEl = $('#page');
   pgEl.style.transform = `scale(${s})`;
@@ -535,11 +603,20 @@ function placeHandle() {
 
 /* ---------- persistence ---------- */
 function pushUndo() { undoStack.push(JSON.stringify(cur)); if (undoStack.length > 40) undoStack.shift(); }
-function queueSave() {
-  cur.t = Date.now();
-  clearTimeout(saveT);
-  saveT = setTimeout(() => { const snap = JSON.parse(JSON.stringify(cur)); saving = saving.then(() => store.save(snap)).catch(err => { console.error(err); toast('No se pudo guardar. Revisa tu internet.'); }); }, 500);
+function saveNow(p) {
+  const snap = JSON.parse(JSON.stringify(p));
+  saving = saving.then(() => store.save(snap)).catch(err => { console.error(err); toast('No se pudo guardar. Revisa tu internet y vuelve a intentar.', 4000); });
+  return saving;
 }
+let dirty = null;
+function queueSave() {
+  cur.t = Date.now(); dirty = cur;
+  clearTimeout(saveT);
+  saveT = setTimeout(flush, 350);
+}
+function flush() { clearTimeout(saveT); saveT = null; if (dirty) { const p = dirty; dirty = null; saveNow(p); } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+window.addEventListener('pagehide', flush);
 function commit() { queueSave(); }
 
 /* ---------- book ---------- */
@@ -623,20 +700,76 @@ async function addPage() {
   return p;
 }
 function setTitle() { const l = bp(); $('#pgTitle').textContent = `${l.indexOf(cur) + 1} de ${l.length}`; }
+let rIdx = 0;
+const reading = () => $('#edit').classList.contains('reading');
+async function sideHTML(p) {
+  if (!p) return `<div class="pg blank" style="transform:scale(${spS});background:${PAPERS[cur ? cur.bg : 0] || PAPERS[0]}"><span>${$('#edit').classList.contains('reading') ? 'toca aquí para seguir tu journal' : ''}</span></div>`;
+  return `<div class="pg" style="transform:scale(${spS});background:${await bgCss(p)}">${await pageHTML(p)}</div>`;
+}
+async function renderSpread() {
+  const l = bp(); rIdx = Math.max(0, Math.min(rIdx, l.length - 1)); rIdx -= rIdx % 2;
+  const [a, b] = await Promise.all([sideHTML(l[rIdx]), sideHTML(l[rIdx + 1])]);
+  $('#spL').innerHTML = a; $('#spR').innerHTML = b;
+  $('#spL').dataset.p = l[rIdx] ? l[rIdx].id : ''; $('#spR').dataset.p = l[rIdx + 1] ? l[rIdx + 1].id : '';
+  $('#pgTitle').textContent = l[rIdx + 1] ? `${rIdx + 1}-${rIdx + 2} de ${l.length}` : `${rIdx + 1} de ${l.length}`;
+}
 function setRead(read) {
-  if (read) { exitDraw(); sel = null; markSel(); }
+  if (read) { exitDraw(); sel = null; markSel(); flush(); const l = bp(); rIdx = Math.max(0, l.indexOf(cur)); }
   $('#edit').classList.toggle('reading', read);
   $('#modeB span').textContent = read ? 'Editar' : 'Listo';
-  requestAnimationFrame(fit);
+  fit();
+  if (read) renderSpread(); else { setTitle(); renderPage(); }
 }
-$('#modeB').addEventListener('click', () => setRead(!$('#edit').classList.contains('reading')));
+$('#modeB').addEventListener('click', () => { if (reading()) { const l = bp(); cur = l[rIdx] || cur; undoStack = []; setRead(false); } else setRead(true); });
+async function editSide(id) {
+  if (!id) { // blank right side: start a new page there
+    const l = bp(); const last = l[l.length - 1];
+    if (last && !last.els.length && !last.bgi) id = last.id; else id = (await addPage()).id;
+  }
+  cur = pages.find(p => p.id === id); undoStack = []; remember(cur.id); setRead(false);
+}
+async function turnSpread(dir) {
+  if (flipping) return;
+  const l = bp(), ni = rIdx + 2 * dir;
+  if (dir < 0 && ni < 0) { closeBook(); return; }
+  if (dir > 0 && ni >= l.length) { toast('Es la última hoja. Toca la página en blanco o “Editar” para seguir.'); return; }
+  flipping = true;
+  const half = $('#spread').clientWidth / 2;
+  const leaf = document.createElement('div'); leaf.className = 'leaf';
+  if (reduce) { rIdx = ni; await renderSpread(); flipping = false; return; }
+  if (dir > 0) {
+    leaf.style.left = '50%'; leaf.style.transformOrigin = '0 50%';
+    leaf.innerHTML = `<div class="face front">${$('#spR').innerHTML}<div class="sh"></div></div><div class="face back">${await sideHTML(l[ni])}</div>`;
+    $('#spread').appendChild(leaf);
+    $('#spR').innerHTML = await sideHTML(l[ni + 1]);
+    await leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], { duration: 750, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'forwards' }).finished;
+  } else {
+    leaf.style.left = '0'; leaf.style.transformOrigin = '100% 50%';
+    leaf.innerHTML = `<div class="face back" style="transform:rotateY(180deg)">${$('#spL').innerHTML}</div><div class="face front" style="transform:none">${await sideHTML(l[ni + 1])}</div>`;
+    // start flat on the left showing the current left page, swing to the right
+    leaf.firstChild.style.transform = 'none'; leaf.lastChild.style.transform = 'rotateY(180deg)';
+    $('#spread').appendChild(leaf);
+    $('#spL').innerHTML = await sideHTML(l[ni]);
+    await leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: 750, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'forwards' }).finished;
+  }
+  rIdx = ni; await renderSpread(); leaf.remove(); flipping = false;
+}
+let tapStart = null;
+$('#spread').addEventListener('pointerdown', ev => { tapStart = { x: ev.clientX, y: ev.clientY, t: Date.now() }; });
+$('#spread').addEventListener('pointerup', ev => {
+  if (!tapStart) return; const d = Math.hypot(ev.clientX - tapStart.x, ev.clientY - tapStart.y), quick = Date.now() - tapStart.t < 500; tapStart = null;
+  if (d > 10 || !quick || flipping) return;
+  const side = ev.target.closest('.side'); if (side) editSide(side.dataset.p);
+});
 function openPage(id, read) {
   cur = pages.find(p => p.id === id); sel = null; undoStack = []; remember(cur.id);
-  if (read !== undefined) setRead(read);
-  setTitle(); show('edit'); fit(); renderPage();
+  show('edit');
+  if (read !== undefined) { setRead(read); return; }
+  if (reading()) { rIdx = bp().indexOf(cur); fit(); renderSpread(); return; }
+  setTitle(); fit(); renderPage();
 }
 async function closeBook() {
-  sel = null; clearTimeout(saveT); if (cur) { const snap = JSON.parse(JSON.stringify(cur)); saving = saving.then(() => store.save(snap)).catch(() => {}); }
+  sel = null; flush();
   exitDraw(); renderCover(); show('home');
   const cov = $(`#shelf .book[data-b="${CSS.escape(curBook.id)}"] .cov`);
   if (!reduce && cov) await cov.animate([{ transform: 'rotateY(-100deg)' }, { transform: 'rotateY(0)' }], { duration: 450, easing: 'ease-out' }).finished;
@@ -660,7 +793,7 @@ async function turn(dir) {
     target = await addPage();
   }
   // save current right away
-  clearTimeout(saveT); { const snap = JSON.parse(JSON.stringify(cur)); saving = saving.then(() => store.save(snap)).catch(() => {}); }
+  flush();
   sel = null; markSel();
   const s = $('#page')._s, base = `scale(${s})`;
   flipping = true;
@@ -682,17 +815,18 @@ async function turn(dir) {
   }
   flipping = false;
 }
-$('#nextB').addEventListener('click', () => turn(1));
-$('#prevB').addEventListener('click', () => turn(-1));
-$('#dogNext').addEventListener('click', () => turn(1));
-$('#dogPrev').addEventListener('click', () => turn(-1));
-document.addEventListener('keydown', e => { if (!$('#edit').classList.contains('on') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+$('#nextB').addEventListener('click', () => go(1));
+$('#prevB').addEventListener('click', () => go(-1));
+$('#dogNext').addEventListener('click', () => go(1));
+const go = d => reading() ? turnSpread(d) : turn(d);
+$('#dogPrev').addEventListener('click', () => go(-1));
+document.addEventListener('keydown', e => { if (!$('#edit').classList.contains('on') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 $('#delPage').addEventListener('click', () => {
   const b = $('#delPage');
   if (!b._armed) { b._armed = true; toast('Toca otra vez el bote para borrar esta página'); setTimeout(() => b._armed = false, 3000); return; }
   b._armed = false;
   const i = bp().indexOf(cur), id = cur.id; pages = pages.filter(p => p !== cur);
-  clearTimeout(saveT); store.remove(id).catch(() => {});
+  if (dirty && dirty.id === id) dirty = null; clearTimeout(saveT); store.remove(id).catch(() => {});
   toast('Página borrada');
   const left = bp();
   if (!left.length) { cur = null; closeBook(); return; }
@@ -709,7 +843,7 @@ let g0 = null, swipe = null;
 $('#stageWrap').addEventListener('pointerup', ev => {
   if (!swipe || swipe.id !== ev.pointerId) return;
   const dx = ev.clientX - swipe.x, dy = ev.clientY - swipe.y; swipe = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) turn(dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(dx < 0 ? 1 : -1);
 });
 $('#stageWrap').addEventListener('pointercancel', () => { swipe = null; });
 function toPage(cx, cy) { const r = $('#page').getBoundingClientRect(), s = $('#page')._s; return { x: (cx - r.left) / s, y: (cy - r.top) / s }; }
@@ -1069,14 +1203,16 @@ $('#shotX').addEventListener('click', () => $('#shot').classList.remove('on'));
 (async () => {
   store = await pickStore();
   try {
-    const all = await store.list();
+    let all = store.first || await store.list();
+    if (store.kind === 'cloud') all = await migrateLocal(all);
     pages = all.filter(d => !d.kind).map(p => ({ bg: 0, els: [], ...p }));
     books = all.filter(d => d.kind === 'book');
     const L = all.find(d => d.kind === 'lib'); if (L) lib = { ...L, items: [...(L.items || [])] };
   } catch (e) { console.error(e); pages = []; toast('No se pudieron leer tus páginas'); }
   if (!books.some(b => b.id === 'main') && (pages.some(p => !p.b || p.b === 'main') || !books.length)) books.unshift({ id: 'main', kind: 'book', name: 'mi junk journal', color: 0, n: 0, virtual: true });
   curBook = books[0];
-  $('#sync').textContent = store.kind === 'cloud' ? 'Se guarda en tu cuenta' : 'Se guarda en este teléfono';
+  $('#sync').textContent = store.kind === 'cloud' ? 'Se guarda en tu cuenta' : 'Sin conexión: se guarda solo en este teléfono';
+  if (store.kind !== 'cloud' && window.claude) setTimeout(() => toast('No pude conectar con tu cuenta. Lo que hagas se guarda en este teléfono y se sube la próxima vez.', 5000), 600);
   $('#load').style.display = 'none';
   renderCover(); show('home');
 })();
