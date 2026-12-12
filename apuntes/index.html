@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mis apuntes</title>
-<meta name="claude:search" content="Cuaderno digital para apuntes decorados, estilo bullet journal o scrapbook, con plantilla de calendario semanal. En cada hoja de cuadrícula, rayas o puntos se acomodan textos con distintas tipografías y colores, fotos, stickers, washi tape y notas adhesivas, y luego se mueven, se giran y se cambian de tamaño. Funciona como una libreta de apuntes bonitos, parecida a un planner digital.">
+<meta name="claude:search" content="Cuaderno digital para apuntes decorados, estilo bullet journal o scrapbook, con plantilla de calendario semanal y cientos de stickers: estrellas, sellos de cera, letras recortadas, elementos de iPhone y más. En cada hoja de cuadrícula, rayas o puntos se acomodan textos con distintas tipografías y colores, fotos, stickers, washi tape y notas adhesivas, y luego se mueven, se giran y se cambian de tamaño. Funciona como una libreta de apuntes bonitos, parecida a un planner digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Pacifico&family=Amatic+SC:wght@700&family=Patrick+Hand&family=Shadows+Into+Light&family=Gaegu:wght@400;700&family=Permanent+Marker&family=Indie+Flower&family=Playfair+Display:ital,wght@0,600;1,600&family=Special+Elite&family=Sacramento&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
@@ -88,6 +88,8 @@ body.hasSel #tools{display:none}body.hasSel #mini{display:flex}
 .gi{aspect-ratio:1;border-radius:14px;padding:8px;display:grid;place-items:center;background:var(--bg)}
 .gi:hover{outline:2px solid var(--acc)}
 .gi svg{width:100%;height:100%}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}.cats button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--bg);font-weight:700;font-size:14px;white-space:nowrap}.cats button.on{background:var(--acc);color:var(--accInk)}
+.gi img{width:100%;height:100%;object-fit:contain}
 .gi.emo{font-size:34px;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
 .tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .tapes button{height:44px;border-radius:6px}
@@ -157,7 +159,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
  </nav>
 
  <nav id="mini" aria-label="Elemento seleccionado"></nav>
- <div class="sheet" id="sh-stickers"><h3>Stickers</h3><div class="grid" id="stickerGrid"></div><h4>Emojis</h4><div class="grid" id="emojiGrid"></div></div>
+ <div class="sheet" id="sh-stickers"><h3>Stickers</h3><div class="cats" id="stCats"></div><div id="stDraw"><div class="grid" id="stickerGrid"></div><h4>Emojis</h4><div class="grid" id="emojiGrid"></div></div><div id="stWord" hidden><div class="row" style="margin-bottom:10px"><input class="lbl" id="wordIn" placeholder="Escribe una palabra" maxlength="20" style="flex:1"><button class="chip on" id="wordGo">Poner</button></div></div><div class="grid" id="picGrid"></div></div>
  <div class="sheet" id="sh-tapes"><h3>Washi tape</h3><div class="tapes" id="tapeGrid"></div></div>
  <div class="sheet" id="sh-paper"><h3>Tipo de hoja</h3><div class="row" id="paperTypes"></div><h4>Color de la hoja</h4><div class="row" id="paperColors"></div><h4>Plantillas</h4><div class="row"><button class="chip" id="tplWeek">Calendario semanal (hoja nueva)</button></div><h4>Esta hoja</h4><div class="row"><button class="chip" id="delPage" style="color:#c0392b">Borrar hoja</button></div></div>
 
@@ -288,6 +290,7 @@ function itemHTML(it){
  if(it.t==='box'){const inner=(it.text||'').split('\n').map(l=>`<span>${esc(l)||'&#8203;'}</span>`).join('\n');return `<div class="bx" style="background:${esc(it.bg)}"><div class="bl" style="font-family:'${esc(it.lfont||'Caveat')}',cursive;font-size:${+(it.lsize||32)}px;color:${esc(it.lcolor||'#2b2420')}">${esc(it.label)}</div><div class="tx${it.mark?' mark':''}" style="font-family:'${esc(it.font)}',cursive;font-size:${+it.size}px;color:${esc(it.color)};font-weight:${it.bold?700:400};text-align:${esc(it.align)};--m:${esc(it.mark)}">${inner}</div></div>`}
  if(it.t==='image')return `<div class="ph"><img alt="" src="${esc(imgSrc(it))}"></div>`;
  if(it.t==='sticker')return STICKERS[it.k]||'';
+ if(it.t==='pic')return /^[a-z0-9_]+\.webp$/.test(it.f)?`<img alt="" src="stk/${it.f}" style="object-fit:contain">`:'';
  if(it.t==='emoji')return `<div class="emo" style="--w:${+it.w}px">${esc(it.e)}</div>`;
  if(it.t==='tape')return `<div class="tape" style="width:100%;height:100%;background:${TAPES[it.p]||TAPES[0]}"></div>`;
  return '';
@@ -338,7 +341,7 @@ function undo(){const p=P();if(!p||!hist.u.length)return;hist.r.push(JSON.string
 function redo(){const p=P();if(!p||!hist.r.length)return;hist.u.push(JSON.stringify(p.items));p.items=JSON.parse(hist.r.pop());sel=null;renderPage();save(p);updHist()}
 
 /* ---------- Adding ---------- */
-function center(w,h){const wrap=$('#stageWrap');const s=fit.s||1;const vy=(wrap.scrollTop+wrap.clientHeight*0.35)/s;const vx=(wrap.scrollLeft+wrap.clientWidth/2-16)/s;return {x:Math.round(Math.max(10,Math.min(W-w-10,(zoom>1?vx:W/2)-w/2+(Math.random()*60-30)))),y:Math.round(Math.max(20,Math.min(H-h-20,vy-h/2)))}}
+function center(w,h){const wrap=$('#stageWrap');const s=fit.s||1;const vy=(wrap.scrollTop+wrap.clientHeight*0.35)/s;const vx=(wrap.scrollLeft+wrap.clientWidth/2-16)/s;return {x:Math.round(Math.max(10,Math.min(W-w-10,(zoom>1?vx:W/2)-w/2+(Math.random()*160-80)))),y0:0,y:Math.round(Math.max(20,Math.min(H-h-20,vy-h/2+(Math.random()*120-60))))}}
 const topZ=()=>Math.max(0,...(P()?.items||[]).map(i=>i.z||0))+1;
 function add(it){
  const p=P();if(!p)return;snap();
@@ -451,7 +454,7 @@ function renderProps(){
  $('#mini').innerHTML=(isTx?mb('edit','Escribir'):'')+mb('style',isTx?'Letra':'Opciones',propsOpen?'on':'')+mb('dup','Duplicar')+mb('del','Eliminar','del')+mb('done','Listo');
  if(!propsOpen){box.classList.remove('open');box.innerHTML='';return}
  let h='';const isT=it.t==='text'||it.t==='note'||it.t==='box';
- const name={text:'Texto',note:'Nota adhesiva',image:'Foto',sticker:'Sticker',emoji:'Emoji',tape:'Washi tape',box:'Recuadro'}[it.t];
+ const name={text:'Texto',note:'Nota adhesiva',image:'Foto',sticker:'Sticker',emoji:'Emoji',tape:'Washi tape',box:'Recuadro',pic:'Sticker'}[it.t];
  h+=`<h3>${name}<button class="chip" data-a="close" aria-label="Cerrar opciones">Cerrar</button></h3>`;
  if(it.t==='box')h+=`<h4>Título del recuadro</h4><input class="lbl" data-label value="${esc(it.label)}" aria-label="Título del recuadro"><h4>Color del recuadro</h4><div class="row">${['#ffffff',...NOTES].map(c=>`<button class="dot${it.bg===c?' on':''}" data-bg="${c}" style="background:${c}" aria-label="Fondo ${c}"></button>`).join('')}</div><h4>Texto de adentro</h4>`;
  if(isT){
@@ -515,7 +518,27 @@ $('#tools').addEventListener('click',e=>{
 $('#stickerGrid').innerHTML=Object.keys(STICKERS).map(k=>`<button class="gi" data-st="${k}" aria-label="Sticker ${k}">${STICKERS[k]}</button>`).join('');
 $('#emojiGrid').innerHTML=EMOJIS.map(e=>`<button class="gi emo" data-em="${e}">${e}</button>`).join('');
 $('#tapeGrid').innerHTML=TAPES.map((b,i)=>`<button data-tp="${i}" style="background:${b}" aria-label="Washi ${i+1}"></button>`).join('');
-$('#sh-stickers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st)addSticker(b.dataset.st);else if(b.dataset.em)addEmoji(b.dataset.em)});
+$('#sh-stickers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st)addSticker(b.dataset.st);else if(b.dataset.em)addEmoji(b.dataset.em);else if(b.dataset.pic)addPic(b.dataset.pic);else if(b.dataset.cat)showCat(b.dataset.cat)});
+const CATS=[['dib','Dibujados'],['iphone','iPhone'],['collage','Collage'],['estrellas','Estrellas'],['cera','Sellos de cera'],['letras','Letras'],['dias','Días'],['numeros','2027'],['esquinas','Esquinas'],['papeles','Papeles'],['gato','Gatito']];
+let PICS=[],curCat='dib';
+function showCat(c){curCat=c;
+ $('#stCats').innerHTML=CATS.filter(([k])=>k==='dib'||PICS.some(p=>p.c===k)).map(([k,l])=>`<button data-cat="${k}" class="${k===c?'on':''}">${l}</button>`).join('');
+ $('#stDraw').hidden=c!=='dib';$('#stWord').hidden=c!=='letras';
+ $('#picGrid').innerHTML=c==='dib'?'':PICS.filter(p=>p.c===c).map(p=>`<button class="gi" data-pic="${esc(p.f)}" aria-label="Sticker"><img loading="lazy" alt="" src="stk/${esc(p.f)}"></button>`).join('');
+}
+function picSize(f,max){const p=PICS.find(x=>x.f===f);const r=p?p.h/p.w:1;let w=max,h=Math.round(max*r);if(h>max*1.3){h=Math.round(max*1.3);w=Math.round(h/r)}return {w,h}}
+function addPic(f){const m=PICS.find(x=>x.f===f);const base=m&&(m.c==='papeles'||m.c==='iphone'||m.c==='dias'||m.c==='numeros')?260:160;const {w,h}=picSize(f,base);const c=center(w,h);add({t:'pic',f,x:c.x,y:c.y,w,h,r:m&&m.c==='letras'?((Math.random()*10-5)|0):0})}
+function addWord(){
+ const word=$('#wordIn').value.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z ]/g,'');if(!word.trim())return;
+ const L=PICS.filter(p=>p.c==='letras');if(L.length<26)return;
+ const lw=84,gap=4,tot=word.length*(lw+gap);const sc=Math.min(1,(W-60)/tot);const w=Math.round(lw*sc);
+ const c=center(Math.min(tot*sc,W-60),w*1.3);const p=P();snap();let x=c.x;let z=topZ();
+ for(const ch of word){if(ch===' '){x+=Math.round(w*0.6);continue}const f=L[ch.charCodeAt(0)-65].f;const s=picSize(f,w);p.items.push({id:uidGen(),t:'pic',f,x,y:c.y+((Math.random()*8-4)|0),w:s.w,h:s.h,r:(Math.random()*12-6)|0,z:z++});x+=s.w+Math.round(gap*sc)}
+ sel=null;renderPage();save(p);closeSheets();$('#wordIn').value='';
+}
+$('#wordGo').onclick=addWord;$('#wordIn').addEventListener('keydown',e=>{if(e.key==='Enter')addWord()});
+showCat('dib');
+fetch('stk/index.json').then(r=>r.ok?r.json():[]).then(j=>{PICS=Array.isArray(j)?j.filter(p=>p&&/^[a-z0-9_]+\.webp$/.test(p.f)):[];showCat(curCat)}).catch(()=>{});
 $('#tapeGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)addTape(+b.dataset.tp)});
 function renderPaper(){
  const p=P();if(!p)return;
