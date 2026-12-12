@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: "Inter", "Noto Color Emoji", sans-serif; color: #fff; position: relative; }
+#bg { position: absolute; inset: 0; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+#stage { position: absolute; left: 90px; right: 150px; top: 300px; bottom: 420px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+.hook { font-family: "Inter Display","Inter","Noto Color Emoji"; font-weight: 800; font-size: 86px; line-height: 1.05; letter-spacing: -1.5px; text-shadow: 0 6px 30px rgba(0,0,0,.25); margin-bottom: 26px; }
+.item { font-size: 50px; font-weight: 600; line-height: 1.25; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.28); border-radius: 30px; padding: 28px 34px; backdrop-filter: blur(6px); }
+.item .n { display: inline-block; min-width: 64px; font-weight: 800; opacity: .85; }
+.end { font-size: 60px; font-weight: 800; text-align: center; margin-top: 20px; }
+.bubble { max-width: 82%; font-size: 46px; line-height: 1.25; padding: 26px 32px 18px; border-radius: 36px; position: relative; }
+.bubble .time { display: block; text-align: right; font-size: 28px; opacity: .7; margin-top: 8px; }
+.me { align-self: flex-end; background: #1f7a5a; border-bottom-right-radius: 8px; }
+.them { align-self: flex-start; background: #2c2f36; border-bottom-left-radius: 8px; }
+.caption { align-self: center; font-size: 40px; font-weight: 700; background: rgba(0,0,0,.35); padding: 12px 26px; border-radius: 20px; }
+.sticker { align-self: flex-end; font-size: 170px; line-height: 1; }
+#bar { position: absolute; top: 140px; left: 90px; right: 90px; height: 10px; border-radius: 6px; background: rgba(255,255,255,.25); overflow: hidden; }
+#bar span { display: block; height: 100%; background: #fff; width: 0; }
+</style></head>
+<body>
+<div id="bg"></div><div id="bar"><span></span></div>
+<div id="stage"></div>
+<script>
+const ease = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+let CFG, els = [], blobs = [];
+function setup(cfg) {
+  CFG = cfg;
+  const bg = document.getElementById('bg');
+  bg.style.background = `linear-gradient(160deg, ${cfg.colors[0]}, ${cfg.colors[1]})`;
+  cfg.blobs.forEach((c, i) => { const b = document.createElement('div'); b.className = 'blob'; b.style.background = c;
+    b.style.width = b.style.height = (700 + i * 120) + 'px'; bg.appendChild(b); blobs.push(b); });
+  const st = document.getElementById('stage');
+  cfg.items.forEach(it => { const d = document.createElement('div'); d.className = it.cls; d.innerHTML = it.html; st.appendChild(d); els.push([d, it]); });
+}
+function render(t) {
+  blobs.forEach((b, i) => { const a = t * 0.35 + i * 2.1;
+    b.style.left = (540 + Math.cos(a) * 380 - 400) + 'px'; b.style.top = (960 + Math.sin(a * 1.3) * 650 - 400) + 'px'; });
+  document.querySelector('#bar span').style.width = Math.min(100, t / CFG.dur * 100) + '%';
+  els.forEach(([d, it]) => {
+    const p = Math.max(0, Math.min(1, (t - it.at) / 0.45));
+    const s = it.cls === 'sticker' ? back(p) : 0.92 + 0.08 * back(p);
+    d.style.opacity = Math.min(1, p * 1.6);
+    d.style.transform = `translateY(${(1 - ease(p)) * 60}px) scale(${p === 0 ? 0.6 : s})`;
+    if (it.cls === 'hook' && t > it.at + 0.5) d.style.transform = `scale(${1 + 0.015 * Math.sin((t - it.at) * 4)})`;
+  });
+}
+</script></body></html>

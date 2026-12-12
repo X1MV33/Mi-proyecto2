@@ -1,0 +1,33 @@
+[
+ {"name": "01_pov_estudias_derecho", "dur": 13,
+  "colors": ["#3a1c71", "#d76d77"], "blobs": ["#ffaf7b", "#7b4397"],
+  "items": [
+   {"cls":"hook","at":0.1,"html":"POV: estudias Derecho ⚖️📚"},
+   {"cls":"item","at":1.6,"html":"Tu familia ya te dice “licenciada” 👩‍⚖️"},
+   {"cls":"item","at":3.6,"html":"Te piden asesoría legal en cada carne asada 🍖"},
+   {"cls":"item","at":5.6,"html":"Lees 40 páginas para una clase de 1 hora 📖😵‍💫"},
+   {"cls":"item","at":7.6,"html":"Y a todo respondes: “depende” 🤓"},
+   {"cls":"end","at":9.8,"html":"¿Quién más? 👇"}
+  ]},
+ {"name": "02_buscando_trabajo_a_los_20", "dur": 14,
+  "colors": ["#0f2027", "#2c5364"], "blobs": ["#1f7a5a", "#3a6073"],
+  "items": [
+   {"cls":"hook","at":0.1,"html":"Buscar trabajo a los 20 be like: 💼"},
+   {"cls":"bubble me","at":1.8,"html":"Hola, buenas noches, me interesa su vacante 🙏<span class='time'>1:34 am</span>"},
+   {"cls":"bubble them","at":4.0,"html":"Gracias por comunicarte con Recursos Humanos. ¿Cómo podemos ayudarte?<span class='time'>6:21 am</span>"},
+   {"cls":"caption","at":6.4,"html":"Yo, toda profesional:"},
+   {"cls":"sticker","at":7.4,"html":"🐶"},
+   {"cls":"end","at":9.6,"html":"Profesionalismo: 📉<br>Actitud: 📈"}
+  ]},
+ {"name": "03_lo_que_aprendi_haciendo_mi_cv", "dur": 15,
+  "colors": ["#16222a", "#3a6073"], "blobs": ["#f7b733", "#fc4a1a"],
+  "items": [
+   {"cls":"hook","at":0.1,"html":"Lo que aprendí haciendo mi CV a los 20 ✨"},
+   {"cls":"item","at":1.6,"html":"<span class='n'>1.</span>“Aprendo rápido” no basta… demuéstralo con un ejemplo 💡"},
+   {"cls":"item","at":3.8,"html":"<span class='n'>2.</span>Las fechas SÍ importan 📅"},
+   {"cls":"item","at":5.6,"html":"<span class='n'>3.</span>Nada de selfies en la foto 🤳❌"},
+   {"cls":"item","at":7.4,"html":"<span class='n'>4.</span>Mándalo en PDF, no en captura 📄"},
+   {"cls":"item","at":9.2,"html":"<span class='n'>5.</span>Y no le mandes stickers a RH 🐶😅"},
+   {"cls":"end","at":11.4,"html":"Deséenme suerte 🍀"}
+  ]}
+]
