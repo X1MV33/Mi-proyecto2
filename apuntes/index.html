@@ -600,7 +600,7 @@ $('#stickerGrid').innerHTML=Object.keys(STICKERS).map(k=>`<button class="gi" dat
 $('#emojiGrid').innerHTML=EMOJIS.map(e=>`<button class="gi emo" data-em="${e}">${e}</button>`).join('');
 $('#tapeGrid').innerHTML=TAPES.map((b,i)=>`<button data-tp="${i}" style="background:${b}" aria-label="Washi ${i+1}"></button>`).join('');
 $('#sh-stickers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st)addSticker(b.dataset.st);else if(b.dataset.em)addEmoji(b.dataset.em);else if(b.dataset.pic)addPic(b.dataset.pic);else if(b.dataset.cat)showCat(b.dataset.cat)});
-const CATS=[['dib','Dibujados'],['iphone','iPhone'],['collage','Collage'],['estrellas','Estrellas'],['cera','Sellos de cera'],['letras','Letras'],['dias','Días'],['numeros','2027'],['esquinas','Esquinas'],['papeles','Papeles'],['gato','Gatito']];
+const CATS=[['dib','Dibujados'],['vintage','Abogada vintage'],['pop','Collage pop'],['gato','Gatitos'],['iphone','iPhone'],['collage','Collage'],['estrellas','Estrellas'],['cera','Sellos de cera'],['letras','Letras'],['dias','Días'],['numeros','2027'],['esquinas','Esquinas'],['papeles','Papeles']];
 let PICS=[],curCat='dib';
 function showCat(c){curCat=c;
  $('#stCats').innerHTML=CATS.filter(([k])=>k==='dib'||PICS.some(p=>p.c===k)).map(([k,l])=>`<button data-cat="${k}" class="${k===c?'on':''}">${l}</button>`).join('');

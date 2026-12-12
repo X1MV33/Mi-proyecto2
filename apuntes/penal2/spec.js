@@ -2,14 +2,14 @@
 // Cada bloque: col L (izquierda), R (derecha) o F (ancho completo).
 module.exports = [
 { t:'Extinción de la acción penal', n:'1', sub:'Art. 485 CNPP · Arts. 109 CPNL', pc:'#fbeff1', paper:'dots',
-  deco:[['pic','collage_04.webp',640,40,120,8],['pic','cera_19.webp',690,980,90,-10],['st','sparkles',20,1040,80,0]],
+  deco:[['pic','gato_01.webp',690,4,92,6],['pic','cera_19.webp',690,980,90,-10],['st','sparkles',20,1040,80,0]],
   b:[
   ['F','card','★ ART. 485 CNPP ★','La pretensión punitiva y la potestad para ejecutar las penas y medidas de seguridad se extinguen por:\n1. Cumplimiento de la pena o medida de seguridad\n2. Muerte del acusado o sentenciado\n3. Reconocimiento de inocencia o anulación de la sentencia\n4. Perdón del ofendido en delitos de querella (o acto equivalente)\n5. Indulto\n6. Amnistía\n7. Prescripción\n8. Supresión del tipo penal\n9. Sentencia anterior por los mismos hechos\n10. Cumplimiento del criterio de oportunidad o de la solución alterna','#fbe6da'],
   ['L','card','★ MUERTE DEL DELINCUENTE ★','Art. 109 CPNL\n• Extingue la acción persecutoria del delito.\n• También extingue la sanción impuesta.\n• El ofendido conserva su derecho a la reparación del daño por la vía que corresponda.','#d6e9fb'],
   ['R','note','OJO 👀\nLa muerte acaba con la pena, pero NO con:\n• la reparación del daño\n• el decomiso de instrumentos y objetos del delito\n(cuando la sentencia ya causó ejecutoria)','#fff1a8',3],
 ]},
 { t:'Perdón del ofendido', n:'2', sub:'Art. 111 CPNL · 16 bis CNPP', pc:'#fdf3ea', paper:'grid',
-  deco:[['pic','cera_20.webp',660,30,100,10],['pic','estrellas_34.webp',30,1030,90,-12]],
+  deco:[['pic','vintage_01.webp',665,24,110,10],['pic','estrellas_34.webp',30,1030,90,-12]],
   b:[
   ['F','card','★ REQUISITOS ★','El perdón de la víctima u ofendido extingue la acción penal cuando:\n1. El delito se persigue a instancia de parte (querella).\n2. Se otorga antes de que cause ejecutoria la sentencia definitiva.\n3. La víctima fue informada claramente del significado y alcance jurídico del perdón (16 bis CNPP).','#fbe6da'],
   ['L','card','★ ¿A QUIÉN BENEFICIA? ★','• Perdón al autor → beneficia también a partícipes y encubridores, si se reparó el daño.\n• Perdón a un partícipe o encubridor → solo beneficia a ese.','#d4f0dc'],
@@ -18,7 +18,7 @@ module.exports = [
   ['L','note','Homicidio culposo → arts. 308, 314 y 65 CPNL','#eadcf8',-3],
 ]},
 { t:'Prescripción', n:'3', sub:'Arts. 124, 126, 129 y 136 CPNL · Art. 109 LNSIJPA', pc:'#eef5ef', paper:'dots',
-  deco:[['pic','collage_28.webp',650,24,120,8],['pic','estrellas_12.webp',20,1050,80,-14]],
+  deco:[['pic','vintage_07.webp',660,14,115,8],['pic','estrellas_12.webp',20,1050,80,-14]],
   b:[
   ['F','card','★ ¿QUÉ ES? ★','Es el vencimiento de una acción: por el simple paso del tiempo ya no se puede llevar a cabo algo que conforme a derecho correspondía.','#fbe6da'],
   ['F','note','MEDIA ARITMÉTICA = (pena mínima + pena máxima) ÷ 2','#fff1a8',-1],
@@ -29,7 +29,7 @@ module.exports = [
   ['F','card','★ ADOLESCENTES · ART. 109 LNSIJPA ★','La prescripción nunca puede exceder de: Grupo etario I → 1 año • Grupo II → 3 años • Grupo III → 5 años • otros casos → 1 año.\nDelitos sexuales o trata contra niñas, niños y adolescentes: corre desde que la víctima cumple 18.','#eadcf8'],
 ]},
 { t:'Notificaciones', n:'4', sub:'Arts. 82, 87, 89 y 90 CNPP', pc:'#eef3f9', paper:'grid',
-  deco:[['pic','iphone_00.webp',600,40,180,4],['pic','cera_15.webp',700,1040,80,10]],
+  deco:[['pic','pop_09.webp',670,16,110,6],['pic','cera_15.webp',700,1040,80,10]],
   b:[
   ['F','card','★ ART. 82 · FORMAS DE NOTIFICAR ★','I. Personalmente: en audiencia, por medios tecnológicos, en el órgano jurisdiccional o en el domicilio.\nII. Por lista, estrado o boletín judicial.\nIII. Por edictos: si se desconoce la identidad o el domicilio; una sola publicación en el medio oficial y en un periódico nacional, con resumen de la resolución.','#fbe6da'],
   ['L','card','★ EN DOMICILIO 🏠 ★','1. El notificador se cerciora del domicilio, pide al interesado, entrega copia y recaba firma.\n2. Si no está: deja citatorio para hora fija del día hábil siguiente; si no atiende, se entiende con quien esté.\n3. Siempre se levanta acta circunstanciada.','#d6e9fb'],
@@ -38,7 +38,7 @@ module.exports = [
   ['F','card','★ ART. 90 · CITACIÓN ★','Toda persona debe presentarse cuando la cite el órgano jurisdiccional o el MP.\nExceptuados: Presidente de la República, servidores del art. 111 constitucional (párr. 1° y 5°), Consejero Jurídico del Ejecutivo, magistrados y jueces, y personas imposibilitadas (edad, enfermedad grave…). Declaran a distancia, en sesión privada.\nOtros servidores públicos se citan por medio de su superior jerárquico.','#fff7d6','exam'],
 ]},
 { t:'Apremio y sanciones', n:'5', sub:'Art. 104 CNPP · Arts. 46 y 81 CPNL', pc:'#f3eff8', paper:'dots',
-  deco:[['pic','collage_18.webp',660,30,110,10],['pic','estrellas_06.webp',24,1050,80,-10]],
+  deco:[['pic','vintage_03.webp',630,34,150,-4],['pic','estrellas_06.webp',24,1050,80,-10]],
   b:[
   ['L','card','★ MP · ART. 104 ★','• Amonestación\n• Multa de 20 a 1,000 días de salario mínimo\n• Auxilio de la fuerza pública\n• Arresto hasta 36 horas','#d6e9fb'],
   ['R','card','★ ÓRGANO JURISDICCIONAL ★','• Amonestación\n• Multa de 20 a 5,000 días de salario mínimo\n• Auxilio de la fuerza pública\n• Arresto hasta 36 horas','#ffd6de'],
@@ -47,7 +47,7 @@ module.exports = [
   ['R','card','★ ART. 81 · SUSTITUCIÓN ★','Para quien delinque por primera vez:\n• Prisión ≤ 3 años → multa\n• Prisión ≤ 4 años → trabajo comunitario\nDebe ser fundada y motivada. Si es por multa, va junto con trabajo comunitario (art. 51-V).','#d4f0dc'],
 ]},
 { t:'Reparación del daño', n:'6', sub:'Arts. 45 bis y 145 CPNL · Arts. 500 y 502 LFT', pc:'#fffdf2', paper:'grid',
-  deco:[['pic','papeles_06.webp',640,20,130,6],['pic','cera_13.webp',30,1040,80,-8],['pic','papeles_03.webp',80,900,220,-5],['st','heart',360,940,90,-8],['pic','estrellas_09.webp',600,910,100,12]],
+  deco:[['pic','papeles_06.webp',640,20,130,6],['pic','cera_13.webp',30,1040,80,-8],['pic','papeles_03.webp',80,900,220,-5],['st','heart',360,940,90,-8],['pic','vintage_05.webp',580,900,160,6]],
   b:[
   ['F','card','★ ART. 45 BIS · CONSECUENCIAS DEL DELITO ★','I. Sanciones\nII. Medidas de seguridad\nIII. Reparación del daño y perjuicio','#fbe6da'],
   ['L','card','★ LFT · 500 Y 502 ★','Muerte o desaparición del trabajador por acto delincuencial:\n• 2 meses de salario para gastos funerarios\n• + 5,000 días de salario (sin descontar lo que recibió por incapacidad temporal)','#d6e9fb'],
@@ -55,7 +55,7 @@ module.exports = [
   ['F','card','★ AUTOS VS. SENTENCIAS ★','Autos: no ponen fin al procedimiento; solo resuelven una controversia.\nSentencias: concluyen el procedimiento.\n• Tribunal de enjuiciamiento (ordinario) → absolutorias o condenatorias.\n• Procedimiento abreviado (juez de control) → solo condenatorias.','#eadcf8'],
 ]},
 { t:'Peritos y protección', n:'7', sub:'Arts. 136, 137, 272, 274 y 275 CNPP', pc:'#fbeff1', paper:'dots',
-  deco:[['pic','collage_00.webp',660,20,110,8],['pic','cera_04.webp',700,1050,80,10]],
+  deco:[['pic','pop_02.webp',672,8,105,6],['pic','cera_04.webp',700,1050,80,10]],
   b:[
   ['F','card','★ PERITO 🔬 ★','Persona que se desempeña en un arte, materia o profesión y sirve a la autoridad para emitir un informe o dictamen sobre su especialidad.\nArt. 272: el MP o la Policía ordenan los peritajes; el dictamen escrito no exime al perito de declarar en juicio.','#fbe6da'],
   ['L','card','★ 274 · IRREPRODUCIBLE ★','Si el objeto se consume al analizarlo, se usa solo lo necesario. Si se acabará, el MP avisa a la defensa para que los peritos lo hagan juntos o el de la defensa lo presencie.','#d6e9fb'],
@@ -64,7 +64,7 @@ module.exports = [
   ['F','card','★ ART. 137 · MEDIDAS DE PROTECCIÓN ★','Las ordena el MP si el imputado es un riesgo inminente para la víctima:\nI. No acercarse ni comunicarse   II. No ir a su domicilio\nIII. Separación del domicilio   IV. Entregar sus objetos y documentos\nV. No intimidar ni molestar   VI. Vigilancia en su domicilio\nVII. Protección policial   VIII. Auxilio policial inmediato\nIX. Traslado a refugios   X. Reingreso a su domicilio\n→ I, II y III: audiencia en 5 días para cancelarlas, ratificarlas o modificarlas.','#ffd6de'],
 ]},
 { t:'Más protección', n:'8', sub:'Arts. 138, 139 y 367 CNPP · Art. 98 bis CPNL', pc:'#eef5ef', paper:'grid',
-  deco:[['pic','cera_29.webp',660,24,100,8],['pic','estrellas_09.webp',24,1050,80,-10],['pic','papeles_00.webp',90,800,250,-4],['pic','collage_13.webp',420,820,120,8],['pic','estrellas_16.webp',600,860,110,-6],['pic','cera_06.webp',560,990,90,10]],
+  deco:[['pic','vintage_09.webp',690,6,92,4],['pic','estrellas_09.webp',24,1050,80,-10],['pic','papeles_00.webp',90,800,250,-4],['pic','vintage_10.webp',420,830,120,8],['pic','estrellas_16.webp',600,860,110,-6],['pic','cera_06.webp',560,990,90,10]],
   b:[
   ['L','card','★ 138 · PROVIDENCIAS ★','Para garantizar la reparación del daño:\nI. Embargo de bienes\nII. Inmovilización de cuentas y valores\nSe cancelan si el imputado paga o garantiza, si el MP no las promueve, si procede cancelar el embargo, o si hay absolución o sobreseimiento.','#fbe6da'],
   ['R','card','★ 139 · DURACIÓN ⏳ ★','Medidas de protección y providencias: máximo 60 días naturales, prorrogables hasta 30 días.','#d6e9fb'],
@@ -73,7 +73,7 @@ module.exports = [
   ['R','card','★ 367 · TESTIGOS ★','El órgano jurisdiccional puede ordenar medidas para proteger la integridad física y psicológica del testigo y su familia; se renuevan las veces necesarias.','#d4f0dc'],
 ]},
 { t:'Competencia', n:'9', sub:'Arts. 25, 27, 30 y 36-39 CNPP', pc:'#fdf3ea', paper:'dots',
-  deco:[['st','justice',660,20,110,6],['pic','cera_27.webp',30,1040,80,-8],['pic','papeles_05.webp',120,880,230,-4],['pic','estrellas_22.webp',420,900,110,6],['st','books',600,890,120,-6]],
+  deco:[['pic','vintage_06.webp',650,14,130,4],['pic','cera_27.webp',30,1040,80,-8],['pic','papeles_05.webp',120,880,230,-4],['pic','estrellas_22.webp',420,900,110,6],['pic','pop_15.webp',590,880,150,-6]],
   b:[
   ['L','card','★ 25 · INCOMPETENCIA ★','Por declinatoria o por inhibitoria. Elegida una, no se puede cambiar ni usar las dos. La piden MP, imputado/defensor o víctima/asesor; se resuelve en audiencia.','#d6e9fb'],
   ['R','card','★ 27 · DECLINATORIA ★','Por escrito u oral, hasta antes del auto de apertura a juicio. Si es del tribunal de enjuiciamiento: 3 días tras la notificación de la fecha de juicio, ante el juez de control.','#ffd6de'],
@@ -81,7 +81,7 @@ module.exports = [
   ['F','card','★ ART. 30 · ACUMULACIÓN ★','I. Concurso de delitos   II. Delitos conexos\nIII. Autores o partícipes de un mismo delito\nIV. Un mismo delito contra diversas personas','#d4f0dc'],
 ]},
 { t:'Soluciones alternas', n:'10', sub:'Arts. 184-195 CNPP', pc:'#f3eff8', paper:'grid',
-  deco:[['pic','collage_15.webp',670,24,100,10],['pic','cera_10.webp',700,1050,80,8]],
+  deco:[['pic','pop_08.webp',640,10,140,6],['pic','cera_10.webp',700,1050,80,8]],
   b:[
   ['L','card','★ 184 · SOLUCIONES ALTERNAS ★','I. Acuerdo reparatorio\nII. Suspensión condicional del proceso','#d6e9fb'],
   ['R','card','★ 185 · TERMINACIÓN ANTICIPADA ★','Procedimiento abreviado','#ffd6de'],
@@ -91,14 +91,14 @@ module.exports = [
   ['R','note','Las condiciones las monitorea la unidad de evaluación de medidas cautelares 👀','#ffd6de',3],
 ]},
 { t:'Procedimiento abreviado', n:'11', sub:'Arts. 201 y 202 CNPP', pc:'#fbeff1', paper:'dots',
-  deco:[['st','gavel',670,30,100,8],['pic','estrellas_04.webp',24,1040,90,-12],['pic','cera_21.webp',700,1050,80,10],['pic','papeles_07.webp',90,830,240,-4],['pic','collage_19.webp',420,850,120,8],['pic','estrellas_31.webp',600,880,100,-8]],
+  deco:[['pic','vintage_12.webp',625,30,155,4],['pic','estrellas_04.webp',24,1040,90,-12],['pic','cera_21.webp',700,1050,80,10],['pic','papeles_07.webp',90,830,240,-4],['pic','vintage_04.webp',400,850,160,6],['pic','estrellas_31.webp',600,880,100,-8]],
   b:[
   ['F','card','★ ART. 201 · REQUISITOS ★','I. Lo solicita el MP formulando la acusación (hechos, clasificación jurídica, intervención, penas y reparación).\nII. La víctima no se opone (solo vincula la oposición fundada).\nIII. El imputado:\n   a) está informado de su derecho a juicio oral\n   b) renuncia expresamente al juicio oral\n   c) acepta el procedimiento abreviado\n   d) admite su responsabilidad\n   e) acepta ser sentenciado con los datos del MP','#fbe6da'],
   ['L','card','★ 202 · ¿CUÁNDO? ★','Después del auto de vinculación a proceso y hasta antes del auto de apertura a juicio oral. Si la víctima citada no va, igual se resuelve.','#d6e9fb'],
   ['R','card','★ REDUCCIÓN ⬇️ ★','Sin condena previa por delito doloso y media aritmética ≤ 5 años:\n• Dolosos → hasta ½ de la pena mínima\n• Culposos → hasta ⅔ de la pena mínima','#d4f0dc'],
 ]},
 { t:'Actos de investigación', n:'12', sub:'Arts. 267-270 CNPP · Art. 123 LGV', pc:'#eef3f9', paper:'grid',
-  deco:[['pic','collage_06.webp',660,20,110,8],['pic','cera_00.webp',30,1050,80,-8]],
+  deco:[['pic','pop_04.webp',690,6,92,8],['pic','cera_00.webp',30,1050,80,-8]],
   b:[
   ['F','note','Temas (267-291): inspección • revisión corporal • levantamiento del cadáver • reconocimiento • comunicaciones • cateo • recursos','#fff1a8',-1],
   ['L','card','★ 267 · INSPECCIÓN ★','Sobre el estado de lugares, objetos, instrumentos o productos del delito: todo lo que se aprecia con los sentidos. Puede apoyarse en peritos y entrevistar a presentes. Siempre consta en registro.','#fbe6da'],
@@ -107,7 +107,7 @@ module.exports = [
   ['F','card','★ LEVANTAMIENTO DEL CADÁVER · ART. 123-X LGV ★','Al entregar el cuerpo a la víctima sin sentencia ejecutoriada, el MP le informa que no debe cremarlo (derecho a la verdad y a la justicia).','#eadcf8'],
 ]},
 { t:'Reconocimiento y cateo', n:'13', sub:'Arts. 276-283, 291 y 303 CNPP', pc:'#fffdf2', paper:'dots',
-  deco:[['pic','collage_07.webp',670,16,100,8],['pic','estrellas_13.webp',700,1060,80,10]],
+  deco:[['pic','vintage_11.webp',640,40,140,-6],['pic','estrellas_13.webp',700,1060,80,10]],
   b:[
   ['L','card','★ 277 · PERSONAS ★','Con la mayor reserva; aun sin consentimiento del imputado, pero con su defensor. Quien reconoce no debe ser visto.','#fbe6da'],
   ['R','card','★ 279 · FOTOGRAFÍA ★','Si la persona no está: su foto junto con otras semejantes (sin defensor) y se registra. No se usan fotos si el imputado está disponible para fila o video.','#d6e9fb'],
