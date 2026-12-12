@@ -39,10 +39,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .bkEdit{font-size:14px;font-weight:700;color:var(--butter);padding:0 14px}
 #shelfHint{text-align:center;color:var(--cream);font-size:14px;opacity:.8;margin:0;padding:0 18px}
 /* editor */
-#edit{background:var(--desk)}
+#edit{background:var(--desk);transition:background .3s}
+#edit.reading{background:var(--red)}
+#edit.reading #tools,#edit.reading #ctx,#edit.reading #drawBar,#edit.reading #handle,#edit.reading #undo,#edit.reading #delPage{display:none!important}
+#modeB{display:flex;align-items:center;gap:6px;background:var(--butter);color:var(--ink);font-weight:900;font-size:15px;padding:0 14px;border-radius:22px;min-height:40px}
+#modeB svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
+#edit.reading #readHint{display:block}
+#readHint{display:none;text-align:center;color:var(--cream);opacity:.8;font-size:14px;padding:4px 16px calc(12px + env(safe-area-inset-bottom))}
 #etop{display:flex;align-items:center;gap:4px;padding:max(8px,env(safe-area-inset-top)) 10px 6px;color:var(--cream)}
 #etop .t{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;font:700 24px/1 Caveat,cursive;color:var(--butter);white-space:nowrap}
-#etop .t button{min-width:40px;color:var(--cream)}
+#etop .t button{min-width:34px;color:var(--cream)}
+#etop{gap:0}#etop>button{min-width:40px}
 #bookBack{position:absolute;border-radius:6px 14px 14px 6px;background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 5px),var(--cc,#a8835c);box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .dog{position:absolute;width:52px;height:52px;z-index:20;padding:0;border-radius:0;min-width:0;min-height:0}
 .dog::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 50%,#e9dfcb 50%,#fffaf0 75%);box-shadow:-3px -3px 6px rgba(0,0,0,.18)}
@@ -176,6 +183,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <button id="undo" type="button" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
     <div class="t"><button id="prevB" type="button" aria-label="Página anterior">‹</button><span id="pgTitle">página 1</span><button id="nextB" type="button" aria-label="Página siguiente">›</button></div>
     <button id="delPage" type="button" aria-label="Borrar página"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+    <button id="modeB" type="button"><svg viewBox="0 0 24 24"><path d="M4 20l3-1 11-11-2-2L5 17z"/></svg><span>Editar</span></button>
     <button id="save" type="button" aria-label="Guardar imagen"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
   </div>
   <div id="stageWrap">
@@ -186,6 +194,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <canvas id="drawCv"></canvas>
     <div id="handle"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2"/><path d="M20 4v5h-5"/></svg></div>
   </div>
+  <div id="readHint">Desliza o toca la esquina para pasar la hoja · “Editar” para decorar</div>
   <div id="ctx">
     <button id="cFront" type="button"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 012-2h10"/></svg>Al frente</button>
     <button id="cBack" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="12" height="12" rx="2"/><path d="M20 8v10a2 2 0 01-2 2H8"/></svg>Atrás</button>
@@ -601,10 +610,11 @@ async function openBook(id) {
   if (!bp().length) { await addPage(); }
   let last; try { last = localStorage.getItem('recortes-last-' + curBook.id) || localStorage.getItem('recortes-last'); } catch (_) {}
   const list = bp(), p = list.find(x => x.id === last) || list[0];
+  const readMode = list.some(x => x.els.length || x.bgi);
   $('#bookBack').style.setProperty('--cc', COVERS[curBook.color || 0][0]);
   const cov = $(`#shelf .book[data-b="${CSS.escape(curBook.id)}"] .cov`);
-  if (!reduce && cov) { flipping = true; const an = cov.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-100deg)' }], { duration: 450, easing: 'ease-in', fill: 'forwards' }); await an.finished; flipping = false; openPage(p.id); an.cancel(); return; }
-  openPage(p.id);
+  if (!reduce && cov) { flipping = true; const an = cov.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-100deg)' }], { duration: 450, easing: 'ease-in', fill: 'forwards' }); await an.finished; flipping = false; openPage(p.id, readMode); an.cancel(); return; }
+  openPage(p.id, readMode);
 }
 async function addPage() {
   const p = { id: uidGen(), b: curBook.id, n: Date.now(), bg: cur ? cur.bg : 0, els: [], t: Date.now() };
@@ -612,9 +622,17 @@ async function addPage() {
   try { await store.save(p); } catch (e) { toast('No se pudo crear la página'); }
   return p;
 }
-function setTitle() { const l = bp(); $('#pgTitle').textContent = `página ${l.indexOf(cur) + 1} de ${l.length}`; }
-function openPage(id) {
+function setTitle() { const l = bp(); $('#pgTitle').textContent = `${l.indexOf(cur) + 1} de ${l.length}`; }
+function setRead(read) {
+  if (read) { exitDraw(); sel = null; markSel(); }
+  $('#edit').classList.toggle('reading', read);
+  $('#modeB span').textContent = read ? 'Editar' : 'Listo';
+  requestAnimationFrame(fit);
+}
+$('#modeB').addEventListener('click', () => setRead(!$('#edit').classList.contains('reading')));
+function openPage(id, read) {
   cur = pages.find(p => p.id === id); sel = null; undoStack = []; remember(cur.id);
+  if (read !== undefined) setRead(read);
   setTitle(); show('edit'); fit(); renderPage();
 }
 async function closeBook() {
@@ -636,6 +654,7 @@ async function turn(dir) {
   const list = bp(), i = list.indexOf(cur);
   let target = list[i + dir];
   if (dir < 0 && !target) { closeBook(); return; }
+  if (dir > 0 && !target && $('#edit').classList.contains('reading')) { toast('Es la última página. Toca “Editar” para seguir tu journal.'); return; }
   if (dir > 0 && !target) {
     if (!cur.els.length && !cur.bgi) { toast('Esta hoja está en blanco. Decórala y luego pasa a la siguiente.'); return; }
     target = await addPage();
@@ -702,6 +721,7 @@ function startGesture() {
 }
 $('#stageWrap').addEventListener('pointerdown', ev => {
   if (ev.target.closest('.dog') || $('#edit').classList.contains('drawing')) return;
+  if ($('#edit').classList.contains('reading')) { swipe = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; return; }
   const onHandle = ev.target.closest('#handle');
   if (!onHandle) {
     const n = ev.target.closest('#pg .el');
