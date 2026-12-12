@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Cuaderno digital para apuntes decorados, estilo bullet journal o scrapbook, con plantilla de calendario semanal y cientos de stickers: estrellas, sellos de cera, letras recortadas, elementos de iPhone y más. En cada hoja de cuadrícula, rayas o puntos se acomodan textos con distintas tipografías y colores, fotos, stickers, washi tape y notas adhesivas, y luego se mueven, se giran y se cambian de tamaño. Funciona como una libreta de apuntes bonitos, parecida a un planner digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Pacifico&family=Amatic+SC:wght@700&family=Patrick+Hand&family=Shadows+Into+Light&family=Gaegu:wght@400;700&family=Permanent+Marker&family=Indie+Flower&family=Playfair+Display:ital,wght@0,600;1,600&family=Special+Elite&family=Sacramento&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Pacifico&family=Amatic+SC:wght@700&family=Patrick+Hand&family=Shadows+Into+Light&family=Gaegu:wght@400;700&family=Permanent+Marker&family=Indie+Flower&family=Playfair+Display:ital,wght@0,600;1,600&family=Special+Elite&family=Sacramento&family=Kalam:wght@400;700&family=Alfa+Slab+One&family=Bree+Serif&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#efe7dc,#1d1a17);--bar:light-dark(#2b2420,#14110f);--barInk:#f6efe6;--ink:light-dark(#2b2420,#efe6da);
@@ -48,6 +48,11 @@ main{flex:1;display:flex;min-height:0;position:relative}
 .paper-lines{background-image:linear-gradient(rgba(110,140,180,.35) 1.5px,transparent 1.5px);background-size:100% 32px;background-position:0 20px}
 .paper-dots{background-image:radial-gradient(rgba(110,120,130,.55) 1.8px,transparent 2px);background-size:24px 24px}
 .paper-plain{background-image:none}
+.paper-stripes{background-color:#f39a3c!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,#e94f6a 0 34px,#f39a3c 34px 62px,#8cc63f 62px 88px,#f7d046 88px 112px,#4fb3d9 112px 140px,#e85d9b 140px 172px,#a8d06a 172px 196px,#f26b3a 196px 228px,#c44d8f 228px 250px,#5fc4b8 250px 278px)}
+.bx.ln .tx{background:repeating-linear-gradient(transparent 0 calc(1.3em - 1.5px),rgba(31,42,77,.5) calc(1.3em - 1.5px) 1.3em);line-height:1.3!important;background-position:0 .15em}
+.bx.torn{border:0;border-radius:0;box-shadow:none;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.25),transparent 40%),radial-gradient(circle at 80% 70%,rgba(200,40,110,.25),transparent 45%),radial-gradient(circle at 60% 20%,rgba(255,140,190,.35),transparent 35%)}
+.bx.cream{border:2px solid rgba(160,60,80,.18);border-radius:22px;box-shadow:0 3px 8px rgba(120,30,60,.12)}
+.it .tx.tag{background:linear-gradient(175deg,#f1e2c4,#e2c99d);padding:6px 26px;box-shadow:0 2px 4px rgba(0,0,0,.18);clip-path:polygon(0 8%,3% 0,97% 4%,100% 0,98% 50%,100% 100%,96% 94%,4% 100%,0 92%,2% 50%);letter-spacing:.5px;white-space:nowrap}
 .it{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none}
 .it.sel{outline:2px dashed var(--acc);outline-offset:4px}
 .it .tx{white-space:pre-wrap;overflow-wrap:break-word;line-height:1.25;padding:2px 4px;min-height:1em}
@@ -161,7 +166,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
  <nav id="mini" aria-label="Elemento seleccionado"></nav>
  <div class="sheet" id="sh-stickers"><h3>Stickers</h3><div class="cats" id="stCats"></div><div id="stDraw"><div class="grid" id="stickerGrid"></div><h4>Emojis</h4><div class="grid" id="emojiGrid"></div></div><div id="stWord" hidden><div class="row" style="margin-bottom:10px"><input class="lbl" id="wordIn" placeholder="Escribe una palabra" maxlength="20" style="flex:1"><button class="chip on" id="wordGo">Poner</button></div></div><div class="grid" id="picGrid"></div></div>
  <div class="sheet" id="sh-tapes"><h3>Washi tape</h3><div class="tapes" id="tapeGrid"></div></div>
- <div class="sheet" id="sh-paper"><h3>Tipo de hoja</h3><div class="row" id="paperTypes"></div><h4>Color de la hoja</h4><div class="row" id="paperColors"></div><h4>Plantillas</h4><div class="row"><button class="chip" id="tplWeek">Calendario semanal (hoja nueva)</button></div><h4>Esta hoja</h4><div class="row"><button class="chip" id="delPage" style="color:#c0392b">Borrar hoja</button></div></div>
+ <div class="sheet" id="sh-paper"><h3>Tipo de hoja</h3><div class="row" id="paperTypes"></div><h4>Color de la hoja</h4><div class="row" id="paperColors"></div><h4>Plantillas</h4><div class="row"><button class="chip" id="tplCollage">Semana collage</button><button class="chip" id="tplWeek">Semana sencilla</button></div><h4>Esta hoja</h4><div class="row"><button class="chip" id="delPage" style="color:#c0392b">Borrar hoja</button></div></div>
 
  <div id="zoom" aria-label="Zoom"><button id="zOut" aria-label="Alejar">−</button><span id="zVal">100%</span><button id="zIn" aria-label="Acercar">+</button></div>
  <section id="props" aria-label="Opciones del elemento"></section>
@@ -174,11 +179,12 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 <script>
 {
 const W=820,H=1160,$=s=>document.querySelector(s),pageEl=$('#page');
-const FONTS=[['Caveat','Caveat'],['Dancing Script','Elegante'],['Pacifico','Pacifico'],['Amatic SC','AMATIC'],['Patrick Hand','A mano'],['Shadows Into Light','Ligera'],['Gaegu','Gaegu'],['Permanent Marker','Plumón'],['Indie Flower','Indie'],['Kalam','Kalam'],['Sacramento','Firma'],['Playfair Display','Clásica'],['Special Elite','Máquina'],['Nunito','Simple']];
+const FONTS=[['Caveat','Caveat'],['Dancing Script','Elegante'],['Pacifico','Pacifico'],['Amatic SC','AMATIC'],['Patrick Hand','A mano'],['Shadows Into Light','Ligera'],['Gaegu','Gaegu'],['Permanent Marker','Plumón'],['Indie Flower','Indie'],['Kalam','Kalam'],['Sacramento','Firma'],['Playfair Display','Clásica'],['Special Elite','Máquina'],['Nunito','Simple'],['Alfa Slab One','Bloque'],['Bree Serif','Serif suave']];
 const INKS=['#2b2420','#5b4636','#b8860b','#d9a227','#c0392b','#e07a8a','#7d5ba6','#2e6f9e','#3d8b6d','#e67e22','#8a8a8a','#ffffff'];
 const MARKS=['','#ffe27a','#ffc6d3','#bfe6c7','#bfdcf5','#e3cdf7','#ffd3a8'];
 const NOTES=['#fff1a8','#ffd6de','#d4f0dc','#d6e9fb','#eadcf8','#ffe1c2','#f4ece0'];
-const PAPERS=[['grid','Cuadrícula'],['lines','Rayas'],['dots','Puntos'],['plain','Lisa']];
+const PAPERS=[['grid','Cuadrícula'],['lines','Rayas'],['dots','Puntos'],['plain','Lisa'],['stripes','Rayas de colores']];
+const tornCache={};function tornPath(id){if(tornCache[id])return tornCache[id];let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;const r=()=>{h=(h*1103515245+12345)>>>0;return (h%1000)/1000};const pts=[];for(let i=0;i<=40;i++)pts.push(`${(i/40*100).toFixed(1)}% ${(r()*2.2).toFixed(1)}%`);for(let i=0;i<=40;i++)pts.push(`${(100-r()*1.6).toFixed(1)}% ${(i/40*100).toFixed(1)}%`);for(let i=40;i>=0;i--)pts.push(`${(i/40*100).toFixed(1)}% ${(100-r()*2.2).toFixed(1)}%`);for(let i=40;i>=0;i--)pts.push(`${(r()*1.6).toFixed(1)}% ${(i/40*100).toFixed(1)}%`);return tornCache[id]=`polygon(${pts.join(',')})`}
 const PCOLORS=['#fbfaf6','#fffdf2','#fdf3ea','#fbeff1','#eef5ef','#eef3f9','#f3eff8','#2f2a27'];
 const TAPES=[
  'repeating-linear-gradient(45deg,#f3c9a8 0 8px,#f8dcc4 8px 16px)',
@@ -222,6 +228,11 @@ const STICKERS={
  bubble:S(`<path d="M12 18h76v48H46L28 84V66H12z" fill="#fff" ${O}/><text x="50" y="49" font-family="Caveat,cursive" font-size="22" font-weight="700" text-anchor="middle" fill="#c0392b">¡Importante!</text>`),
  exam:S(`<path d="M8 30h70l14 20-14 20H8z" fill="#f2c14e" ${O}/><circle cx="76" cy="50" r="4" fill="#fff" ${O}/><text x="40" y="58" font-family="Caveat,cursive" font-size="21" font-weight="700" text-anchor="middle" fill="#3a2e26">Examen</text>`),
  tarea:S(`<rect x="8" y="30" width="84" height="40" rx="20" fill="#bfdcf5" ${O}/><text x="50" y="58" font-family="Caveat,cursive" font-size="26" font-weight="700" text-anchor="middle" fill="#2e4f7a">Tarea</text>`),
+ cara1:S(`<circle cx="50" cy="50" r="40" fill="none" stroke="#1f2a4d" stroke-width="5"/><circle cx="36" cy="42" r="4" fill="#1f2a4d"/><circle cx="64" cy="42" r="4" fill="#1f2a4d"/><path d="M30 58q20 22 40 0" fill="none" stroke="#1f2a4d" stroke-width="5" stroke-linecap="round"/>`),
+ cara2:S(`<circle cx="50" cy="50" r="40" fill="none" stroke="#1f2a4d" stroke-width="5"/><circle cx="36" cy="42" r="4" fill="#1f2a4d"/><circle cx="64" cy="42" r="4" fill="#1f2a4d"/><path d="M34 60q16 12 32 0" fill="none" stroke="#1f2a4d" stroke-width="5" stroke-linecap="round"/>`),
+ cara3:S(`<circle cx="50" cy="50" r="40" fill="none" stroke="#1f2a4d" stroke-width="5"/><circle cx="36" cy="42" r="4" fill="#1f2a4d"/><circle cx="64" cy="42" r="4" fill="#1f2a4d"/><path d="M34 63h32" stroke="#1f2a4d" stroke-width="5" stroke-linecap="round"/>`),
+ cara4:S(`<circle cx="50" cy="50" r="40" fill="none" stroke="#1f2a4d" stroke-width="5"/><circle cx="36" cy="42" r="4" fill="#1f2a4d"/><circle cx="64" cy="42" r="4" fill="#1f2a4d"/><path d="M34 68q16-12 32 0" fill="none" stroke="#1f2a4d" stroke-width="5" stroke-linecap="round"/>`),
+ cara5:S(`<circle cx="50" cy="50" r="40" fill="none" stroke="#1f2a4d" stroke-width="5"/><path d="M30 40l10 4M70 40l-10 4" stroke="#1f2a4d" stroke-width="5" stroke-linecap="round"/><path d="M32 70q18-18 36 0" fill="none" stroke="#1f2a4d" stroke-width="5" stroke-linecap="round"/>`),
  ojo:S(`<circle cx="50" cy="50" r="40" fill="#ffc6d3" ${O}/><text x="50" y="60" font-family="Pacifico,cursive" font-size="24" text-anchor="middle" fill="#a23a55">¡Ojo!</text>`),
  bien:S(`<circle cx="50" cy="50" r="40" fill="#d4f0dc" ${O}/><text x="50" y="44" font-family="Caveat,cursive" font-size="22" font-weight="700" text-anchor="middle" fill="#2d6b52">¡Lo</text><text x="50" y="66" font-family="Caveat,cursive" font-size="22" font-weight="700" text-anchor="middle" fill="#2d6b52">lograste!</text>`)
 };
@@ -285,9 +296,9 @@ function imgSrc(it){return it.asset?'/_blob/'+encodeURIComponent(it.asset):(it.s
 function itemHTML(it){
  if(it.t==='text'||it.t==='note'){
   const inner=it.text.split('\n').map(l=>`<span>${esc(l)||'&#8203;'}</span>`).join('\n');
-  return `<div class="tx${it.mark?' mark':''}" style="font-family:'${esc(it.font)}',cursive;font-size:${+it.size}px;color:${esc(it.color)};font-weight:${it.bold?700:400};text-align:${esc(it.align)};--m:${esc(it.mark)};${it.t==='note'?'background:'+esc(it.bg):''}">${inner}</div>`;
+  return `<div class="tx${it.mark?' mark':''}${it.tag?' tag':''}" style="font-family:'${esc(it.font)}',cursive;font-size:${+it.size}px;color:${esc(it.color)};font-weight:${it.bold?700:400};text-align:${esc(it.align)};--m:${esc(it.mark)};${it.t==='note'?'background:'+esc(it.bg):''}">${inner}</div>`;
  }
- if(it.t==='box'){const inner=(it.text||'').split('\n').map(l=>`<span>${esc(l)||'&#8203;'}</span>`).join('\n');return `<div class="bx" style="background:${esc(it.bg)}"><div class="bl" style="font-family:'${esc(it.lfont||'Caveat')}',cursive;font-size:${+(it.lsize||32)}px;color:${esc(it.lcolor||'#2b2420')}">${esc(it.label)}</div><div class="tx${it.mark?' mark':''}" style="font-family:'${esc(it.font)}',cursive;font-size:${+it.size}px;color:${esc(it.color)};font-weight:${it.bold?700:400};text-align:${esc(it.align)};--m:${esc(it.mark)}">${inner}</div></div>`}
+ if(it.t==='box'){const inner=(it.text||'').split('\n').map(l=>`<span>${esc(l)||'&#8203;'}</span>`).join('\n');return `<div class="bx${it.ln?' ln':''}${it.st==='torn'?' torn':''}${it.st==='cream'?' cream':''}" style="background-color:${esc(it.bg)};${it.st==='torn'?'clip-path:'+tornPath(it.id):''}"><div class="bl" ${it.label?'':'hidden'} style="font-family:'${esc(it.lfont||'Caveat')}',cursive;font-size:${+(it.lsize||32)}px;color:${esc(it.lcolor||'#2b2420')}">${esc(it.label)}</div><div class="tx${it.mark?' mark':''}" style="font-family:'${esc(it.font)}',cursive;font-size:${+it.size}px;color:${esc(it.color)};font-weight:${it.bold?700:400};text-align:${esc(it.align)};--m:${esc(it.mark)}">${inner}</div></div>`}
  if(it.t==='image')return `<div class="ph"><img alt="" src="${esc(imgSrc(it))}"></div>`;
  if(it.t==='sticker')return STICKERS[it.k]||'';
  if(it.t==='pic')return /^[a-z0-9_]+\.webp$/.test(it.f)?`<img alt="" src="stk/${it.f}" style="object-fit:contain">`:'';
@@ -569,9 +580,41 @@ function weekPage(){
  const p={id:uidGen(),title:'Mi semana',paper:'dots',pc:'#fbfaf6',order:Date.now(),updated:0,items};
  pages.push(p);openPage(p.id);save(p);closeSheets();toast('Toca dos veces un día para escribir.',3500);
 }
+function collageWeek(){
+ const NAVY='#1f2a4d',CREAM='#fbe6da';let z=1;const I=[];const id=uidGen;
+ const tag=(x,y,w,text,size=24,r=0)=>I.push({id:id(),t:'text',tag:true,x,y,w,r,z:0,text,font:'Bree Serif',size,color:NAVY,mark:'',bold:true,align:'center'});
+ const box=(x,y,w,h,text='',o={})=>I.push({id:id(),t:'box',x,y,w,h,r:0,z:0,label:'',bg:CREAM,st:'cream',ln:true,text,font:'Patrick Hand',size:20,color:NAVY,mark:'',bold:false,align:'left',...o});
+ const pic=(f,x,y,w,r=0)=>{const s=picSize(f,w);I.push({id:id(),t:'pic',f,x,y,w:s.w,h:s.h,r,z:0})};
+ const st=(k,x,y,w,r=0)=>I.push({id:id(),t:'sticker',k,x,y,w,h:w,r,z:0});
+ // fondo rosa rasgado
+ I.push({id:id(),t:'box',x:46,y:150,w:728,h:980,r:-.5,z:0,label:'',bg:'#f06aa6',st:'torn',ln:false,text:'',font:'Patrick Hand',size:20,color:NAVY,mark:'',bold:false,align:'left'});
+ // título
+ I.push({id:id(),t:'text',tag:true,x:220,y:50,w:380,r:-2,z:0,text:'★ MI SEMANA ★',font:'Alfa Slab One',size:40,color:NAVY,mark:'',bold:false,align:'center'});
+ box(618,40,176,96,'Del:\nAl:',{size:19,font:'Bree Serif'});
+ // prioridades
+ box(86,196,648,150,'□ \n□ \n□ \n□ ',{size:22});tag(250,170,320,'★ PRIORIDADES ★',24,-1);
+ st('arrow',30,230,60,180);
+ const D=['LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO','DOMINGO'];
+ const cw=314,g=20,x0=86,y0=394,rh=158,gy=34;
+ D.forEach((d,i)=>{const x=x0+(i%2)*(cw+g),y=y0+Math.floor(i/2)*(rh+gy);box(x,y,cw,rh,'',{size:20});tag(x+cw/2-110,y-22,220,'★ '+d+' ★',20,(i%3)-1)});
+ const mx=x0+cw+g,my=y0+3*(rh+gy);box(mx,my,cw,rh,'',{ln:false});tag(mx+cw/2-110,my-22,220,'★ MI MOOD ★',20,1);
+ ['cara1','cara2','cara3','cara4','cara5'].forEach((k,i)=>st(k,mx+18+i*58,my+48,52));
+ I.push({id:id(),t:'text',x:mx+20,y:my+108,w:cw-40,r:0,z:0,text:'Encierra cómo te sentiste',font:'Caveat',size:22,color:NAVY,mark:'',bold:false,align:'center'});
+ // stickers con personalidad
+ const has=f=>PICS.some(p=>p.f===f);
+ st('heart',30,22,120,-12);st('bow',120,4,90,-8);st('clip',8,150,90,-20);
+ if(has('estrellas_12.webp'))pic('estrellas_12.webp',140,100,70,10);else st('star',140,100,70,10);
+ if(has('estrellas_04.webp'))pic('estrellas_04.webp',690,6,120,12);else st('sparkle',690,6,120,12);
+ st('flower',10,1040,110,-10);
+ if(has('cera_21.webp'))pic('cera_21.webp',26,960,80,-12);
+ if(has('estrellas_12.webp'))pic('estrellas_12.webp',710,1060,90,-14);else st('star',710,1060,90,-14);
+ I.forEach(it=>it.z=z++);
+ const p={id:uidGen(),title:'Mi semana',paper:'stripes',pc:'#f39a3c',order:Date.now(),updated:0,items:I};
+ pages.push(p);openPage(p.id);save(p);closeSheets();toast('Toca dos veces un día para escribir.',3500);
+}
 $('#newPage').onclick=newPage;
-$('#newWeek').onclick=weekPage;
-$('#tplWeek').onclick=weekPage;
+$('#newWeek').onclick=collageWeek;
+$('#tplWeek').onclick=weekPage;$('#tplCollage').onclick=collageWeek;
 $('#pageList').addEventListener('click',e=>{const b=e.target.closest('.pg');if(b)openPage(b.dataset.pg)});
 $('#menuBtn').onclick=()=>$('#drawer').classList.toggle('open');
 $('#pageTitle').addEventListener('input',()=>{const p=P();if(!p)return;p.title=$('#pageTitle').value;clearTimeout(renderList.t);renderList.t=setTimeout(()=>save(p),500)});
