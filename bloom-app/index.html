@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bloom · Coffee Journal</title>
+<style>
+@font-face{font-family:Lobster;src:url(fonts/lobster-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;src:url(fonts/archivo-black-latin-400-normal.woff2)}
+:root{
+  --paper:#EEE5D6; --card:#F8F2E7; --pink:#F2569B; --pink2:#F5A9C4; --rose:#EDC2C4;
+  --tan:#E1D0B3; --green:#3F7A4A; --green2:#7FA57E; --ink:#1E1C1A; --mute:#6A645C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Plex,monospace;color:var(--ink)}
+#stage{width:600px;height:1060px;display:flex;align-items:center;justify-content:center;background:#fff}
+
+/* ---------- iPhone ---------- */
+.phone{position:relative;width:418px;height:872px;border-radius:66px;background:#1b1b1d;padding:14px;
+  box-shadow:0 0 0 2px #3a3a3e inset,0 0 0 1px #0c0c0d,0 40px 70px -20px rgba(0,0,0,.35),0 18px 30px -12px rgba(0,0,0,.25)}
+.phone:before,.phone:after{content:"";position:absolute;width:4px;border-radius:2px;background:#2a2a2d}
+.phone:before{left:-4px;top:170px;height:62px;box-shadow:0 84px 0 #2a2a2d}
+.phone:after{right:-4px;top:230px;height:96px}
+.screen{position:relative;width:390px;height:844px;border-radius:53px;overflow:hidden;background:var(--paper)}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;z-index:50;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .40  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+
+/* status bar */
+.status{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 46px;font:600 16px -apple-system,"Helvetica Neue",Arial,sans-serif;color:#111}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:45}
+.sicons{display:flex;gap:6px;align-items:center}
+
+/* header */
+.logo{position:absolute;left:14px;top:50px;font-family:Lobster;font-size:90px;line-height:1;color:var(--pink);letter-spacing:-1px;
+  -webkit-text-stroke:2.6px #2a2320;paint-order:stroke fill;text-shadow:2px 2px 0 var(--green),4px 4px 0 var(--green),5px 5px 0 #24452a;filter:url(#rough)}
+.sub{position:absolute;left:22px;top:150px;font:500 11px Plex;letter-spacing:3.6px;color:var(--green)}
+.hand{position:absolute;left:20px;top:176px;transform:rotate(-11deg);transform-origin:left top;font:700 17px/1.02 Caveat;letter-spacing:1px;color:#2b2724}
+.hand svg{display:block;margin-top:2px}
+.stamp{position:absolute;right:28px;top:72px;width:86px;height:86px;transform:rotate(8deg)}
+
+/* art */
+#mountains{position:absolute;left:0;top:150px;width:390px;height:240px}
+
+/* folders */
+.folder{position:absolute;left:0;width:390px;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.folder svg{display:block;filter:drop-shadow(0 -1px 0 rgba(80,60,40,.12)) drop-shadow(0 2px 3px rgba(60,40,20,.12))}
+.folder .lab{position:absolute;font:600 15px Plex;letter-spacing:2.4px;color:#2a2622}
+.folder:hover{transform:translateY(-3px)}
+#fTan{top:268px;z-index:5}
+#fPink{top:298px;z-index:6}
+#fFront{top:322px;z-index:7;cursor:default}
+#fFront:hover{transform:none}
+
+/* card content */
+.card{position:absolute;left:10px;top:358px;width:368px;height:420px;z-index:8;padding:0 20px}
+.big{position:absolute;left:20px;top:44px;font:400 84px/1 Archivo;letter-spacing:-2px;color:var(--ink);filter:url(#rough)}
+.big:before{content:attr(data-t);position:absolute;left:-3px;top:-3px;z-index:-1;color:transparent;-webkit-text-stroke:2.4px var(--pink)}
+.big span{position:relative}
+.contour{position:absolute;right:20px;top:46px;width:90px;height:66px;overflow:visible}
+.country{position:absolute;left:20px;top:128px;font:500 11.5px Plex;letter-spacing:2.6px;color:var(--mute)}
+.grown{position:absolute;right:42px;top:128px;text-align:center;font:500 11.5px Plex;letter-spacing:2.6px;color:var(--mute)}
+.grown b{display:block;margin-top:5px;font:500 18px Plex;letter-spacing:1px;color:var(--ink)}
+.rows{position:absolute;left:20px;top:158px;width:162px}
+.row{font:500 15.5px Plex;padding:7px 0 8px;border-bottom:1px solid #D9CFC0;white-space:nowrap}
+.row.last{border:0;padding-bottom:6px}
+.bar{position:relative;height:7px;border-radius:4px;background:#E2D6C5;margin-top:2px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--pink2)}
+.bar u{position:absolute;top:-4px;width:2.5px;height:15px;border-radius:2px;background:var(--pink)}
+.best{font:500 10px Plex;letter-spacing:2px;color:var(--mute);margin-top:9px;padding-bottom:10px;border-bottom:1px solid #D9CFC0}
+.tl{position:absolute;left:20px;top:318px;font:500 11px Plex;letter-spacing:2.6px;color:var(--mute)}
+.chips{position:absolute;left:20px;top:334px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.chip{font:500 14.5px Plex;padding:3px 14px;border:1.3px solid #CFC3B2;border-radius:16px;background:#FBF7F0}
+#branch{position:absolute;left:150px;top:185px;width:230px;height:260px;z-index:9}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:88px;z-index:30;background:#EDE3D3;border-top:1px solid #DDD1BF;
+  display:flex;justify-content:space-around;padding:12px 18px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:5px;font:600 13.5px Plex;color:#222;width:70px;cursor:pointer}
+.tab svg{width:30px;height:30px}
+.tab.on{color:var(--pink)}
+.tab.on:after{content:"";width:5px;height:5px;border-radius:50%;background:var(--pink);margin-top:-1px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;background:#111;z-index:31}
+.fade{transition:opacity .25s}
+.fade.out{opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="phone"><div class="screen">
+
+  <!-- filtros compartidos -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/>
+      </filter>
+      <filter id="speck" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="t"/>
+        <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.25" result="m"/>
+        <feComposite in="SourceGraphic" in2="m" operator="in"/>
+      </filter>
+      <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="#E3D8C8"/></pattern>
+      <pattern id="wood" width="390" height="14" patternUnits="userSpaceOnUse">
+        <rect width="390" height="14" fill="#E2D1B4"/>
+        <path d="M0 4 C80 2 160 7 240 4 S360 2 390 5" stroke="#D2BE9C" stroke-width="1" fill="none" opacity=".7"/>
+        <path d="M0 10 C90 12 170 8 260 11 S350 12 390 9" stroke="#D8C6A6" stroke-width=".8" fill="none" opacity=".7"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="island"></div>
+  <div class="status"><span>9:41</span>
+    <span class="sicons">
+      <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C14 1.4 11.4.4 8.5.4S3 1.4 1 3.4l1.2 1.3C3.9 3.1 6.1 2.2 8.5 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3a7.3 7.3 0 0 0-9.8 0l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.5c-.6 0-1.1.2-1.5.6L8.5 11.6 10 9.9c-.4-.4-.9-.6-1.5-.6z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#111" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="5" rx="1" opacity=".45"/></svg>
+    </span>
+  </div>
+
+  <!-- encabezado -->
+  <div class="logo">bloom</div>
+  <div class="sub">COFFEE JOURNAL</div>
+  <div class="hand">BEANS<br>&nbsp;RECIPES<br>&nbsp;&nbsp;BETTER DAYS
+    <svg width="96" height="12" viewBox="0 0 96 12"><path d="M6 9 C30 4 60 2 90 3" stroke="#F2569B" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>
+  </div>
+  <svg class="stamp" viewBox="0 0 100 100">
+    <defs><path id="ring" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0"/></defs>
+    <g filter="url(#rough)">
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#2a2622" stroke-width="2"/>
+      <circle cx="50" cy="50" r="27" fill="none" stroke="#2a2622" stroke-width="1.6"/>
+      <text font-family="Plex" font-weight="600" font-size="7.4" fill="#2a2622">
+        <textPath href="#ring" startOffset="0" textLength="216" lengthAdjust="spacing">COFFEE JOURNAL · BEANS · BREWS · EST 2026 ·</textPath></text>
+      <g transform="translate(50 50) rotate(-35)">
+        <ellipse rx="10" ry="14" fill="#2a2622"/>
+        <path d="M0 -13 C-5 -4 5 4 0 13" stroke="#EEE5D6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>
+
+  <svg id="mountains" viewBox="0 0 390 240"></svg>
+
+  <!-- carpetas -->
+  <div class="folder" id="fTan" data-i="1">
+    <svg width="390" height="120" viewBox="0 0 390 120"><path id="pTan" fill="url(#wood)" stroke="#CDB894" stroke-width="1"/></svg>
+    <div class="lab" style="left:88px;top:12px">HUILA</div>
+  </div>
+  <div class="folder" id="fPink" data-i="2">
+    <svg width="390" height="120" viewBox="0 0 390 120"><path id="pPink" fill="#EEC1C3" stroke="#DDA7AA" stroke-width="1"/></svg>
+    <div class="lab" style="left:208px;top:12px">NYERI</div>
+  </div>
+  <div class="folder" id="fFront">
+    <svg width="390" height="470" viewBox="0 0 390 470">
+      <path id="pFront" fill="#F8F2E7" stroke="#DCCFBD" stroke-width="1"/>
+      <path id="pFrontDots" fill="url(#dots)" opacity=".9"/>
+    </svg>
+    <div class="lab" style="left:66px;top:13px">GUJI</div>
+  </div>
+
+  <div class="card fade" id="card">
+    <div class="big" data-t="GUJI"><span>GUJI</span></div>
+    <svg class="contour" viewBox="0 0 100 70" id="contour"></svg>
+    <div class="country">ETHIOPIA</div>
+    <div class="grown">GROWN AT<b>1,950 M</b></div>
+    <div class="rows">
+      <div class="row">Natural</div>
+      <div class="row">Light roast</div>
+      <div class="row last">Rested 16 days
+        <div class="bar" style="margin-top:12px"><i style="left:23%;width:47%"></i><u style="left:53%"></u></div>
+      </div>
+      <div class="best">BEST 7–21 DAYS</div>
+    </div>
+    <div class="tl">TASTES LIKE</div>
+    <div class="chips"><span class="chip">Blueberry</span><span class="chip">Jasmine</span></div>
+    <svg id="branch" viewBox="0 0 230 260"></svg>
+  </div>
+
+  <!-- barra inferior -->
+  <div class="tabbar">
+    <div class="tab on"><svg viewBox="0 0 32 32"><g transform="rotate(30 16 16)"><ellipse cx="16" cy="16" rx="9" ry="13" fill="#F2569B"/><path d="M16 4 C11 12 21 20 16 28" stroke="#EDE3D3" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg>Beans</div>
+    <div class="tab"><svg viewBox="0 0 32 32" fill="none" stroke="#222" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13h13l1.5 13h-16z"/><path d="M12 13c0-3 1.7-5 3.5-5s3.5 2 3.5 5"/><path d="M15.5 8V6"/><path d="M22 15c2.5 0 3.5 1.5 3.5 3.5S24 22 22.8 22"/><path d="M9 15 L3.5 10.5"/><path d="M3.5 10.5 L2.5 11.5"/></svg>Brew</div>
+    <div class="tab"><svg viewBox="0 0 32 32" fill="none" stroke="#222" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="6" width="18" height="22" rx="2"/><path d="M11 4v4M16 4v4M21 4v4M11 14h10M11 18.5h10M11 23h6"/></svg>Notes</div>
+    <div class="tab"><svg viewBox="0 0 32 32" fill="none" stroke="#222" stroke-width="1.7"><circle cx="16" cy="11" r="5.5"/><path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9z" stroke-linejoin="round"/></svg>Me</div>
+  </div>
+  <div class="home"></div>
+  <div class="grain"></div>
+</div></div>
+</div>
+
+<script>
+// ---------- utilidades ----------
+const NS='http://www.w3.org/2000/svg';
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+
+// ---------- carpetas ----------
+function folderPath(x0,x1,tabL,tabR,tabH,h,r=12){
+  // pestaña de tabL a tabR, con altura tabH, cuerpo desde x0 a x1
+  return `M${x0} ${tabH+r} Q${x0} ${tabH} ${x0+r} ${tabH} L${tabL-10} ${tabH}
+    C${tabL} ${tabH} ${tabL} ${tabH-4} ${tabL+3} ${r}
+    Q${tabL+6} 0 ${tabL+18} 0 L${tabR-18} 0 Q${tabR-6} 0 ${tabR-3} ${r}
+    C${tabR} ${tabH-4} ${tabR} ${tabH} ${tabR+10} ${tabH}
+    L${x1-r} ${tabH} Q${x1} ${tabH} ${x1} ${tabH+r} L${x1} ${h} L${x0} ${h} Z`;
+}
+document.getElementById('pTan').setAttribute('d',folderPath(17,372,62,170,32,120));
+document.getElementById('pPink').setAttribute('d',folderPath(12,375,180,300,30,120));
+const fp=folderPath(10,379,36,168,36,470,14);
+document.getElementById('pFront').setAttribute('d',fp);
+document.getElementById('pFrontDots').setAttribute('d',fp);
+
+// ---------- montañas grabadas ----------
+(function(){
+  const s=document.getElementById('mountains');
+  const d=el('defs',{},s);
+  // patrones de rayado
+  const pat=(id,gap,ang,w,col)=>{const p=el('pattern',{id,width:gap,height:gap,patternUnits:'userSpaceOnUse',patternTransform:`rotate(${ang})`},d);
+    el('line',{x1:0,y1:0,x2:0,y2:gap,stroke:col,'stroke-width':w},p)};
+  pat('hD',2.1,24,1.2,'#3E6E46'); pat('hL',2.6,-28,.95,'#6E9970'); pat('hM',3,40,1,'#6B946C');
+  const g=el('g',{filter:'url(#rough)'},s);
+  // sol
+  el('circle',{cx:233,cy:44,r:17,fill:'#F2569B'},s);el('circle',{cx:233,cy:44,r:17,fill:'#C93C7E',filter:'url(#speck)',opacity:.35},s);
+  const peaks=[ // [cimaX, cimaY, baseIzq, baseDer, baseY]
+    [185,82,118,262,170],
+    [319,30,230,410,170],
+    [240,64,180,312,170],
+  ];
+  peaks.forEach(([px,py,bl,br,by],i)=>{
+    const mid=px+(i===1?6:4);
+    // cara izquierda (sombra) y derecha (luz)
+    el('path',{d:`M${px} ${py} L${bl} ${by} L${br} ${by} Z`,fill:'#CFDCC6'},g);
+    el('path',{d:`M${px} ${py} L${bl} ${by} L${mid} ${by} Z`,fill:'url(#hD)'},g);
+    el('path',{d:`M${px} ${py} L${mid} ${by} L${br} ${by} Z`,fill:'url(#hL)'},g);
+    el('path',{d:`M${bl} ${by} L${px} ${py} L${br} ${by}`,fill:'none',stroke:'#2E5A36','stroke-width':1.3},g);
+    // aristas internas
+    for(let k=0;k<3;k++){
+      const t=.35+k*.18; const x=px+(mid-px)*t+ (rnd()-.5)*8, y=py+(by-py)*t;
+      el('path',{d:`M${x} ${y} l${-8-rnd()*10} ${10+rnd()*8}`,stroke:'#2E5A36','stroke-width':.8,fill:'none',opacity:.8},g);
+    }
+  });
+  // follaje / laderas bajas con trazos cortos
+  for(let i=0;i<2600;i++){
+    const x=105+rnd()*290, y=128+rnd()*110;
+    const edge=150+ (x-105)*0.12;
+    if(y<edge-30+rnd()*22) continue;
+    const l=2+rnd()*4;
+    el('line',{x1:x,y1:y,x2:x+l*.9,y2:y-l*.35,stroke:rnd()<.55?'#4C7D54':'#7FA57E','stroke-width':1,'stroke-linecap':'round'},g);
+  }
+})();
+
+// ---------- curvas de nivel ----------
+(function(){
+  const s=document.getElementById('contour');
+  const g=el('g',{filter:'url(#rough)'},s);
+  for(let i=0;i<5;i++){
+    const rx=12+i*8.5, ry=8+i*6;
+    let d='';
+    for(let a=0;a<=360;a+=12){
+      const r=1+0.09*Math.sin((a+i*25)*Math.PI/45)+0.06*Math.cos(a*Math.PI/60);
+      const x=50+Math.cos(a*Math.PI/180)*rx*r*1.0, y=38+Math.sin(a*Math.PI/180)*ry*r - (a>200&&a<340?i*0.8:0);
+      d+=(a?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path',{d:d+'Z',fill:'none',stroke:'#F2569B','stroke-width':2.1},g);
+  }
+  el('path',{d:'M50 28 L57 41 L43 41 Z',fill:'#1E1C1A'},g);
+})();
+
+// ---------- rama de café ----------
+(function(){
+  const s=document.getElementById('branch');
+  const d=el('defs',{},s);
+  const rg=el('radialGradient',{id:'ch',cx:'38%',cy:'32%',r:'70%'},d);
+  el('stop',{offset:'0','stop-color':'#F77AB0'},rg);el('stop',{offset:'.6','stop-color':'#E23F86'},rg);el('stop',{offset:'1','stop-color':'#B42768'},rg);
+  const lp=el('pattern',{id:'lv',width:3,height:3,patternUnits:'userSpaceOnUse',patternTransform:'rotate(35)'},d);
+  el('line',{x1:0,y1:0,x2:0,y2:3,stroke:'#3F7448','stroke-width':.9},lp);
+  const g=el('g',{filter:'url(#rough)'},s);
+  // tallo
+  el('path',{d:'M232 2 C200 20 170 40 140 66 C118 86 98 104 80 116',stroke:'#2a2622','stroke-width':3.2,fill:'none','stroke-linecap':'round'},g);
+  el('path',{d:'M140 66 C150 90 160 110 168 132',stroke:'#2a2622','stroke-width':1.8,fill:'none'},g);
+  // hojas: [x,y,largo,ángulo,ancho]
+  const leaves=[[196,24,62,62,14],[214,14,70,95,15],[150,58,66,-120,15],[168,46,54,-30,12],[118,84,58,150,14],[96,104,64,175,15],[78,118,60,125,13],[172,132,62,82,13],[118,96,50,-165,11]];
+  leaves.forEach(([x,y,L,ang,w])=>{
+    const lg=el('g',{transform:`translate(${x} ${y}) rotate(${ang})`},g);
+    const p=`M0 0 C${L*.3} ${-w} ${L*.75} ${-w*.8} ${L} 0 C${L*.75} ${w*.8} ${L*.3} ${w} 0 0 Z`;
+    el('path',{d:p,fill:'#9DBE98'},lg);
+    el('path',{d:p,fill:'url(#lv)',opacity:.75},lg);
+    el('path',{d:p,fill:'none',stroke:'#2a2622','stroke-width':1.1},lg);
+    el('path',{d:`M0 0 L${L*.95} 0`,stroke:'#2a2622','stroke-width':.8},lg);
+  });
+  // cerezas
+  const cher=[[86,150,19],[121,128,19],[150,152,19],[118,170,19],[92,196,19]];
+  cher.forEach(([x,y],i)=>{
+    el('path',{d:`M${x+2} ${y-17} C${x+6} ${y-30} ${120} ${100} ${132} ${86}`,stroke:'#2a2622','stroke-width':1.4,fill:'none'},g);
+  });
+  cher.forEach(([x,y,r])=>{
+    el('circle',{cx:x,cy:y,r,fill:'url(#ch)'},g);
+    el('circle',{cx:x,cy:y,r,fill:'#B42768',filter:'url(#speck)',opacity:.55},g);
+    el('circle',{cx:x,cy:y,r,fill:'none',stroke:'#2a2622','stroke-width':1.3},g);
+    el('path',{d:`M${x-r*.55} ${y-r*.35} q${r*.25} ${-r*.4} ${r*.65} ${-r*.45}`,stroke:'#fff','stroke-width':2.2,fill:'none','stroke-linecap':'round',opacity:.85},g);
+    el('circle',{cx:x+r*.15,cy:y+r*.9,r:1.6,fill:'#2a2622'},g);
+  });
+})();
+
+// ---------- interacción: cambiar de café ----------
+const beans={
+  GUJI:{country:'ETHIOPIA',alt:'1,950 M',proc:'Natural',roast:'Light roast',rest:16,best:'7–21',lo:7,hi:21,tastes:['Blueberry','Jasmine']},
+  NYERI:{country:'KENYA',alt:'1,800 M',proc:'Washed',roast:'Light roast',rest:11,best:'10–28',lo:10,hi:28,tastes:['Blackcurrant','Grapefruit']},
+  HUILA:{country:'COLOMBIA',alt:'1,650 M',proc:'Washed',roast:'Medium roast',rest:24,best:'7–30',lo:7,hi:30,tastes:['Caramel','Red apple']},
+};
+let order=['HUILA','NYERI','GUJI']; // atrás, medio, frente
+function paint(){
+  const [a,b,c]=order, B=beans[c], card=document.getElementById('card');
+  document.querySelector('#fTan .lab').textContent=a;
+  document.querySelector('#fPink .lab').textContent=b;
+  document.querySelector('#fFront .lab').textContent=c;
+  const big=card.querySelector('.big'); big.dataset.t=c; big.querySelector('span').textContent=c;
+  card.querySelector('.country').textContent=B.country;
+  card.querySelector('.grown b').textContent=B.alt;
+  const rows=card.querySelectorAll('.row');
+  rows[0].textContent=B.proc; rows[1].textContent=B.roast;
+  rows[2].childNodes[0].nodeValue=`Rested ${B.rest} days`;
+  const max=30; const bar=rows[2].querySelector('.bar');
+  bar.querySelector('i').style.left=(B.lo/max*100)+'%'; bar.querySelector('i').style.width=((B.hi-B.lo)/max*100)+'%';
+  bar.querySelector('u').style.left=Math.min(97,B.rest/max*100)+'%';
+  card.querySelector('.best').textContent=`BEST ${B.best} DAYS`;
+  card.querySelector('.chips').innerHTML=B.tastes.map(t=>`<span class="chip">${t}</span>`).join('');
+  // ajustar tamaño de la palabra grande para que quepa
+  big.style.fontSize='84px'; const w=()=>big.querySelector('span').getBoundingClientRect().width; while(w()>196){big.style.fontSize=(parseFloat(big.style.fontSize)-1)+'px'}
+}
+document.querySelectorAll('.folder[data-i]').forEach(f=>f.addEventListener('click',()=>{
+  const i=+f.dataset.i===1?0:1; const card=document.getElementById('card');
+  card.classList.add('out');
+  setTimeout(()=>{const pick=order[i]; order.splice(i,1); order.push(pick); paint(); card.classList.remove('out')},220);
+}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('on');x.querySelector('svg').querySelectorAll('[stroke]').forEach(p=>{if(p.getAttribute('stroke')!=='#EDE3D3')p.setAttribute('stroke','#222')})});
+  t.classList.add('on'); t.querySelectorAll('[stroke="#222"]').forEach(p=>p.setAttribute('stroke','#F2569B'));
+}));
+paint(); document.fonts.ready.then(paint);
+</script>
+</body>
+</html>
