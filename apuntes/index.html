@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mis apuntes</title>
-<meta name="claude:search" content="Cuaderno digital para apuntes decorados, estilo bullet journal o scrapbook. En cada hoja de cuadrícula, rayas o puntos se acomodan textos con distintas tipografías y colores, fotos, stickers, washi tape y notas adhesivas, y luego se mueven, se giran y se cambian de tamaño. Funciona como una libreta de apuntes bonitos, parecida a un planner digital.">
+<meta name="claude:search" content="Cuaderno digital para apuntes decorados, estilo bullet journal o scrapbook, con plantilla de calendario semanal. En cada hoja de cuadrícula, rayas o puntos se acomodan textos con distintas tipografías y colores, fotos, stickers, washi tape y notas adhesivas, y luego se mueven, se giran y se cambian de tamaño. Funciona como una libreta de apuntes bonitos, parecida a un planner digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Pacifico&family=Amatic+SC:wght@700&family=Patrick+Hand&family=Shadows+Into+Light&family=Gaegu:wght@400;700&family=Permanent+Marker&family=Indie+Flower&family=Playfair+Display:ital,wght@0,600;1,600&family=Special+Elite&family=Sacramento&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
@@ -54,6 +54,10 @@ main{flex:1;display:flex;min-height:0;position:relative}
 .it .tx.mark span{background:linear-gradient(transparent 45%,var(--m) 45%,var(--m) 88%,transparent 88%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .it.note .tx{padding:18px 16px;box-shadow:0 6px 14px rgba(0,0,0,.15)}
 .it .tx[contenteditable=true]{outline:2px solid var(--acc);user-select:text;-webkit-user-select:text;cursor:text;background-clip:padding-box}
+.bx{width:100%;height:100%;border:2px solid rgba(60,40,30,.22);border-radius:16px;padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(60,40,30,.06)}
+.bx .bl{font-weight:700;line-height:1.05;margin:0 0 6px;padding:0 4px 6px;border-bottom:2px dashed rgba(60,40,30,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx .tx{flex:1}
+.lbl{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
 .it img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .it .ph{width:100%;height:100%}
 .f-polaroid .ph{background:#fff;padding:5% 5% 18%;box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -138,6 +142,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
   <h2>Mis hojas</h2>
   <div id="pageList"></div>
   <button class="newpg" id="newPage">+ Hoja nueva</button>
+  <button class="newpg" id="newWeek" style="margin-top:0;background:var(--acc);color:var(--accInk)">+ Calendario semanal</button>
  </aside>
  <div id="stageWrap"><div id="sizer"><div id="page" class="paper-grid"></div></div></div>
 
@@ -154,7 +159,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
  <nav id="mini" aria-label="Elemento seleccionado"></nav>
  <div class="sheet" id="sh-stickers"><h3>Stickers</h3><div class="grid" id="stickerGrid"></div><h4>Emojis</h4><div class="grid" id="emojiGrid"></div></div>
  <div class="sheet" id="sh-tapes"><h3>Washi tape</h3><div class="tapes" id="tapeGrid"></div></div>
- <div class="sheet" id="sh-paper"><h3>Tipo de hoja</h3><div class="row" id="paperTypes"></div><h4>Color de la hoja</h4><div class="row" id="paperColors"></div><h4>Esta hoja</h4><div class="row"><button class="chip" id="delPage" style="color:#c0392b">Borrar hoja</button></div></div>
+ <div class="sheet" id="sh-paper"><h3>Tipo de hoja</h3><div class="row" id="paperTypes"></div><h4>Color de la hoja</h4><div class="row" id="paperColors"></div><h4>Plantillas</h4><div class="row"><button class="chip" id="tplWeek">Calendario semanal (hoja nueva)</button></div><h4>Esta hoja</h4><div class="row"><button class="chip" id="delPage" style="color:#c0392b">Borrar hoja</button></div></div>
 
  <div id="zoom" aria-label="Zoom"><button id="zOut" aria-label="Alejar">−</button><span id="zVal">100%</span><button id="zIn" aria-label="Acercar">+</button></div>
  <section id="props" aria-label="Opciones del elemento"></section>
@@ -280,6 +285,7 @@ function itemHTML(it){
   const inner=it.text.split('\n').map(l=>`<span>${esc(l)||'&#8203;'}</span>`).join('\n');
   return `<div class="tx${it.mark?' mark':''}" style="font-family:'${esc(it.font)}',cursive;font-size:${+it.size}px;color:${esc(it.color)};font-weight:${it.bold?700:400};text-align:${esc(it.align)};--m:${esc(it.mark)};${it.t==='note'?'background:'+esc(it.bg):''}">${inner}</div>`;
  }
+ if(it.t==='box'){const inner=(it.text||'').split('\n').map(l=>`<span>${esc(l)||'&#8203;'}</span>`).join('\n');return `<div class="bx" style="background:${esc(it.bg)}"><div class="bl" style="font-family:'${esc(it.lfont||'Caveat')}',cursive;font-size:${+(it.lsize||32)}px;color:${esc(it.lcolor||'#2b2420')}">${esc(it.label)}</div><div class="tx${it.mark?' mark':''}" style="font-family:'${esc(it.font)}',cursive;font-size:${+it.size}px;color:${esc(it.color)};font-weight:${it.bold?700:400};text-align:${esc(it.align)};--m:${esc(it.mark)}">${inner}</div></div>`}
  if(it.t==='image')return `<div class="ph"><img alt="" src="${esc(imgSrc(it))}"></div>`;
  if(it.t==='sticker')return STICKERS[it.k]||'';
  if(it.t==='emoji')return `<div class="emo" style="--w:${+it.w}px">${esc(it.e)}</div>`;
@@ -390,7 +396,7 @@ pageEl.addEventListener('pointerdown',e=>{
  if(editing===id&&!e.target.dataset.h)return;
  e.preventDefault();
  const now=Date.now();
- if(lastTap.id===id&&now-lastTap.t<350&&(it.t==='text'||it.t==='note')){startEdit(id);return}
+ if(lastTap.id===id&&now-lastTap.t<350&&(it.t==='text'||it.t==='note'||it.t==='box')){startEdit(id);return}
  lastTap={id,t:now};
  select(id);
  const p0=pt(e),h=e.target.dataset.h;
@@ -406,7 +412,7 @@ pageEl.addEventListener('pointermove',e=>{
  if(drag.h==='rs'){
   const rad=-(s.r||0)*Math.PI/180;const ldx=dx*Math.cos(rad)-dy*Math.sin(rad);
   it.w=Math.max(40,Math.round(s.w+ldx));
-  if(it.t!=='text'&&it.t!=='note'){if(it.t==='tape'){const ldy=dx*Math.sin(rad)+dy*Math.cos(rad);it.h=Math.max(16,Math.round(s.h+ldy))}else it.h=Math.round(s.h*it.w/s.w)}
+  if(it.t!=='text'&&it.t!=='note'){if(it.t==='tape'||it.t==='box'){const ldy=dx*Math.sin(rad)+dy*Math.cos(rad);it.h=Math.max(it.t==='box'?80:16,Math.round(s.h+ldy))}else it.h=Math.round(s.h*it.w/s.w)}
   if(it.t==='emoji'){rerenderItem(it);return}
  }else if(drag.h==='rt'){
   const a=Math.atan2(p.y-drag.cy,p.x-drag.cx);let r=(s.r||0)+(a-drag.a0)*180/Math.PI;
@@ -416,7 +422,7 @@ pageEl.addEventListener('pointermove',e=>{
 });
 const end=e=>{if(!drag||e.pointerId!==drag.pid)return;const d=drag;drag=null;if(d.moved)save(P())};
 pageEl.addEventListener('pointerup',end);pageEl.addEventListener('pointercancel',end);
-pageEl.addEventListener('dblclick',e=>{const el=e.target.closest('.it');if(el){const it=P().items.find(i=>i.id===el.dataset.id);if(it&&(it.t==='text'||it.t==='note'))startEdit(it.id)}});
+pageEl.addEventListener('dblclick',e=>{const el=e.target.closest('.it');if(el){const it=P().items.find(i=>i.id===el.dataset.id);if(it&&(it.t==='text'||it.t==='note'||it.t==='box'))startEdit(it.id)}});
 
 function startEdit(id,selectAll){
  const it=P().items.find(i=>i.id===id);if(!it)return;
@@ -440,13 +446,14 @@ const mb=(k,l,c='')=>`<button class="tb ${c}" data-m="${k}"><svg viewBox="0 0 24
 function renderProps(){
  const box=$('#props');const it=sel&&P()?.items.find(i=>i.id===sel);
  if(!it){propsOpen=false;document.body.classList.remove('hasSel');box.classList.remove('open');box.innerHTML='';$('#mini').innerHTML='';return}
- const isTx=it.t==='text'||it.t==='note';
+ const isTx=it.t==='text'||it.t==='note'||it.t==='box';
  document.body.classList.add('hasSel');
  $('#mini').innerHTML=(isTx?mb('edit','Escribir'):'')+mb('style',isTx?'Letra':'Opciones',propsOpen?'on':'')+mb('dup','Duplicar')+mb('del','Eliminar','del')+mb('done','Listo');
  if(!propsOpen){box.classList.remove('open');box.innerHTML='';return}
- let h='';const isT=it.t==='text'||it.t==='note';
- const name={text:'Texto',note:'Nota adhesiva',image:'Foto',sticker:'Sticker',emoji:'Emoji',tape:'Washi tape'}[it.t];
+ let h='';const isT=it.t==='text'||it.t==='note'||it.t==='box';
+ const name={text:'Texto',note:'Nota adhesiva',image:'Foto',sticker:'Sticker',emoji:'Emoji',tape:'Washi tape',box:'Recuadro'}[it.t];
  h+=`<h3>${name}<button class="chip" data-a="close" aria-label="Cerrar opciones">Cerrar</button></h3>`;
+ if(it.t==='box')h+=`<h4>Título del recuadro</h4><input class="lbl" data-label value="${esc(it.label)}" aria-label="Título del recuadro"><h4>Color del recuadro</h4><div class="row">${['#ffffff',...NOTES].map(c=>`<button class="dot${it.bg===c?' on':''}" data-bg="${c}" style="background:${c}" aria-label="Fondo ${c}"></button>`).join('')}</div><h4>Texto de adentro</h4>`;
  if(isT){
   h+=`<div class="row"><button class="chip" data-a="edit">Escribir</button><button class="chip" data-a="sz-">A−</button><span style="min-width:34px;text-align:center;font-weight:800">${it.size}</span><button class="chip" data-a="sz+">A+</button><button class="chip${it.bold?' on':''}" data-a="bold"><b>N</b></button></div>`;
   h+=`<h4>Tipografía</h4><div class="fonts">${FONTS.map(([f,l])=>`<button data-font="${f}" class="${it.font===f?'on':''}" style="font-family:'${f}',cursive">${l}</button>`).join('')}</div>`;
@@ -461,6 +468,8 @@ function renderProps(){
  h+=`<div class="acts"><button data-a="front">Al frente</button><button data-a="back">Atrás</button><button data-a="dup">Duplicar</button></div>`;
  box.innerHTML=h;box.classList.add('open');
 }
+$('#props').addEventListener('input',e=>{if(!e.target.matches('[data-label]'))return;const p=P();const it=p&&p.items.find(i=>i.id===sel);if(!it)return;it.label=e.target.value;const bl=elOf(it.id)?.querySelector('.bl');if(bl)bl.textContent=it.label;save(p)});
+$('#props').addEventListener('focusin',e=>{if(e.target.matches('[data-label]'))snap()});
 $('#mini').addEventListener('pointerdown',e=>{if(editing&&e.target.closest('button'))e.preventDefault()});
 $('#mini').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const p=P();const it=p&&p.items.find(i=>i.id===sel);if(!it)return;const m=b.dataset.m;
@@ -524,7 +533,22 @@ function confirmBox(msg,yes){$('#mText').textContent=msg;$('#modal').classList.a
 /* ---------- Pages ---------- */
 function openPage(id){if(editing)stopEdit();cur=id;sel=null;hist.u=[];hist.r=[];updHist();renderPage();renderList();$('#drawer').classList.remove('open');$('#stageWrap').scrollTop=0;try{localStorage.setItem('apuntes.cur',id)}catch{}}
 function newPage(){const p={id:uidGen(),title:'Hoja nueva',paper:'grid',pc:'#fbfaf6',order:Date.now(),updated:0,items:[]};pages.push(p);openPage(p.id);save(p);setTimeout(()=>{$('#pageTitle').select()},50)}
+function weekPage(){
+ const D=[['Lunes','#fff1a8'],['Martes','#ffd6de'],['Miércoles','#d4f0dc'],['Jueves','#d6e9fb'],['Viernes','#eadcf8'],['Sábado','#ffe1c2'],['Domingo','#f4ece0']];
+ const g=16,m=50,cw=(W-2*m-g)/2,rh=220,y0=180;let z=1;
+ const items=[
+  {id:uidGen(),t:'text',x:60,y:40,w:420,r:-2,z:z++,text:'Mi semana',font:'Pacifico',size:58,color:'#b8860b',mark:'',bold:false,align:'left'},
+  {id:uidGen(),t:'text',x:66,y:128,w:520,r:0,z:z++,text:'Semana del ___ al ___ de ________',font:'Patrick Hand',size:24,color:'#5b4636',mark:'',bold:false,align:'left'},
+  {id:uidGen(),t:'sticker',k:'sparkles',x:660,y:36,w:100,h:100,r:8,z:z++}];
+ D.forEach(([d,c],i)=>items.push({id:uidGen(),t:'box',x:Math.round(m+(i%2)*(cw+g)),y:y0+Math.floor(i/2)*(rh+g),w:Math.round(cw),h:rh,r:0,z:z++,label:d,lfont:'Caveat',lsize:34,bg:c,text:'',font:'Patrick Hand',size:21,color:'#2b2420',mark:'',bold:false,align:'left'}));
+ items.push({id:uidGen(),t:'box',x:Math.round(m+cw+g),y:y0+3*(rh+g),w:Math.round(cw),h:rh,r:0,z:z++,label:'Pendientes',lfont:'Caveat',lsize:34,bg:'#ffffff',text:'□ \n□ \n□ \n□ ',font:'Patrick Hand',size:21,color:'#2b2420',mark:'',bold:false,align:'left'});
+ items.push({id:uidGen(),t:'tape',p:1,x:Math.round(m+cw+g+cw-130),y:y0+3*(rh+g)-16,w:150,h:32,r:6,z:z++});
+ const p={id:uidGen(),title:'Mi semana',paper:'dots',pc:'#fbfaf6',order:Date.now(),updated:0,items};
+ pages.push(p);openPage(p.id);save(p);closeSheets();toast('Toca dos veces un día para escribir.',3500);
+}
 $('#newPage').onclick=newPage;
+$('#newWeek').onclick=weekPage;
+$('#tplWeek').onclick=weekPage;
 $('#pageList').addEventListener('click',e=>{const b=e.target.closest('.pg');if(b)openPage(b.dataset.pg)});
 $('#menuBtn').onclick=()=>$('#drawer').classList.toggle('open');
 $('#pageTitle').addEventListener('input',()=>{const p=P();if(!p)return;p.title=$('#pageTitle').value;clearTimeout(renderList.t);renderList.t=setTimeout(()=>save(p),500)});
